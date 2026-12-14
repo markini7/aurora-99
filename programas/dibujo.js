@@ -23,11 +23,50 @@ function paint(b,w,a={}){
   if(!w.max&&(gw>0||gh>0)){w.w+=Math.max(0,gw);w.h+=Math.max(0,gh);clampWin(w,true);place(w);size()}
   const p=new Image();p.onload=()=>{if(!wins.includes(w)||w.img!==k)return;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(p,0,0)};p.src=im.src;
  }
- w.openFile=(f,k)=>{w.setTitle(f.split('\\').pop()+' - Dibujo');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);w.img=k;if(k)load(k)};
-w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height)};
- w.clear=()=>{x.fillStyle=c2;x.fillRect(0,0,cv.width,cv.height)};
+ // acertijo de la Papelera: una máscara de píxeles que nunca se pintan; al rayar encima aparece la fecha en blanco
+ // mk = {w,h: tamaño, m: 1 = píxel de la máscara, x0,y0,x1,y1: caja que la contiene, pts: puntos por el centro de los trazos}
+ let mk=null;
+ const fillB=$('[data-t="fill"]',b);
+ function marca(on){
+  mk=on?mascara():null;w.chipMark=!!mk;w.relojVisto=false;
+  fillB.style.display=mk?'none':''; // con el acertijo no hay bote de relleno
+  if(mk&&tool==='fill')$('[data-t="pen"]',b).click();
+ }
+ // dibuja FECHA_TRAZOS (datos/imagenes.js) en un lienzo aparte: 38 % del ancho, arriba a la izquierda, girada -4°
+ function mascara(){
+  const F=typeof FECHA_TRAZOS!=='undefined'?FECHA_TRAZOS:null;if(!F)return null;
+  const Wc=cv.width,Hc=cv.height,s=.38*Wc/F.w,an=-4*Math.PI/180,co=Math.cos(an),si=Math.sin(an);
+  const cx=Wc*.07+F.w*s/2,cy=Hc*.1+F.h*s/2;
+  const tr=([px,py])=>{const u=(px-F.w/2)*s,v=(py-F.h/2)*s;return[cx+u*co-v*si,cy+u*si+v*co]};
+  const c=document.createElement('canvas');c.width=Wc;c.height=Hc;
+  const g=c.getContext('2d',{willReadFrequently:true});g.lineCap=g.lineJoin='round';g.strokeStyle='#000';
+  const trazar=(lista,grosor)=>{g.lineWidth=grosor;for(const t of lista||[]){g.beginPath();t.forEach((p,i)=>{const [X,Y]=tr(p);if(i)g.lineTo(X,Y);else{g.moveTo(X,Y);g.lineTo(X,Y)}});g.stroke()}};
+  trazar(F.trazos,6);trazar(F.relleno,3);
+  const d=g.getImageData(0,0,Wc,Hc).data,m=new Uint8Array(Wc*Hc);let x0=Wc,y0=Hc,x1=-1,y1=-1;
+  for(let i=0;i<m.length;i++)if(d[i*4+3]>128){m[i]=1;const px=i%Wc,py=i/Wc|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}
+  const pts=[]; // cada 3 px por el centro de los trazos (no del relleno): sirven para medir cuánto se ve
+  for(const t of F.trazos)for(let i=0;i<t.length;i++){const a=tr(t[i]),e=tr(t[Math.min(i+1,t.length-1)]),n=Math.max(1,Math.hypot(e[0]-a[0],e[1]-a[1])/3|0);
+   for(let k=0;k<n;k++)pts.push([a[0]+(e[0]-a[0])*k/n,a[1]+(e[1]-a[1])*k/n])}
+  return{w:Wc,h:Hc,m,x0,y0,x1,y1,pts};
+ }
+ const enMk=(i,j)=>i>=0&&j>=0&&i<mk.w&&j<mk.h&&mk.m[j*mk.w+i]===1;
+ // parte de la fecha que ya se lee: puntos de los trazos con tinta alrededor (a 6 px, fuera de la máscara)
+ function visto(){
+  const Wc=cv.width,Hc=cv.height,d=x.getImageData(0,0,Wc,Hc).data;let n=0;
+  const tinta=(i,j)=>{if(i<0||j<0||i>=Wc||j>=Hc)return false;const k=(j*Wc+i)*4;return d[k]<250||d[k+1]<250||d[k+2]<250};
+  for(const [px,py] of mk.pts){let fuera=0,con=0;
+   for(let a=0;a<8;a++){const i=Math.round(px+6*Math.cos(a*Math.PI/4)),j=Math.round(py+6*Math.sin(a*Math.PI/4));if(enMk(i,j))continue;fuera++;if(tinta(i,j))con++}
+   if(fuera&&con*2>=fuera)n++}
+  return n/mk.pts.length;
+ }
+ w.openFile=(f,k)=>{w.setTitle(f.split('\\').pop()+' - Dibujo');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);w.img=k;marca(false);if(k)load(k)};
+w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);marca(false)};
+ w.clear=()=>{x.fillStyle=mk?'#fff':c2;x.fillRect(0,0,cv.width,cv.height)}; // con la máscara, blanco: no destapa nada
  w.chipCv=cv;w.chipLine=(x0,y0,x1,y1)=>{line(Math.round(x0),Math.round(y0),Math.round(x1),Math.round(y1),3,'#00a000')};w.chipGame=()=>false;
- const dot=(px,py,s,col)=>{x.fillStyle=col;x.fillRect(px-(s>>1),py-(s>>1),s,s)};
+ // un punto cuadrado; si toca la máscara, píxel a píxel saltándose los marcados
+ const dot=(px,py,s,col)=>{x.fillStyle=col;const l=px-(s>>1),t=py-(s>>1);
+  if(!mk||l+s<=mk.x0||l>mk.x1||t+s<=mk.y0||t>mk.y1){x.fillRect(l,t,s,s);return}
+  for(let j=t;j<t+s;j++)for(let i=l;i<l+s;i++)if(!enMk(i,j))x.fillRect(i,j,1,1)};
  const line=(x0,y0,x1,y1,s,col)=>{let dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy,n=0;for(;n<5000;n++){dot(x0,y0,s,col);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}};
  const pos=e=>{const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)*cv.width/r.width),Math.floor((e.clientY-r.top)*cv.height/r.height)]};
  const u32=h=>{const n=parseInt(h.slice(1),16);return((255<<24)|((n&255)<<16)|(n&0xff00)|(n>>16))>>>0};
@@ -54,7 +93,7 @@ w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';
   e.preventDefault();
   const col=e.button===2?c2:c1;let [px,py]=pos(e);
   if(tool==='fill'){fill(px,py,col);return}
-  const sz={pen:1,brush:4,era:10}[tool],ink=tool==='era'?c2:col;
+  const sz={pen:1,brush:4,era:10}[tool],ink=tool==='era'?(mk?'#fff':c2):col;
   const snap=sz?null:x.getImageData(0,0,cv.width,cv.height),sx0=px,sy0=py;
   if(sz)dot(px,py,sz,ink);
   track(cv,e,()=>{},null);
@@ -63,14 +102,17 @@ w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';
    if(sz){line(px,py,nx,ny,sz,ink);px=nx;py=ny}
    else{x.putImageData(snap,0,0);if(tool==='line')line(sx0,sy0,nx,ny,1,col);else{line(sx0,sy0,nx,sy0,1,col);line(nx,sy0,nx,ny,1,col);line(nx,ny,sx0,ny,1,col);line(sx0,ny,sx0,sy0,1,col)}}
   };
-  const up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up)};
+  const up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up);
+   // media fecha a la vista: Chip mira de reojo al reloj (una vez por archivo; si está ocupado, al siguiente trazo)
+   if(mk&&!w.relojVisto&&typeof chipEvent==='function'&&visto()>.5&&chipEvent('fecha',w))w.relojVisto=true};
   cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  });
- $('.tools',b).addEventListener('click',e=>{const t=e.target.closest('.tool');if(!t)return;tool=t.dataset.t;b.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===t))});
+ $('.tools',b).addEventListener('click',e=>{const t=e.target.closest('.tool');if(!t||t.style.display==='none')return;tool=t.dataset.t;b.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===t))});
  const sw=$('.sw',b);
  sw.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){c1=c.dataset.c;showC()}});
  sw.addEventListener('contextmenu',e=>{e.preventDefault();const c=e.target.closest('[data-c]');if(c){c2=c.dataset.c;showC()}});
  if(a.img){w.img=a.img;load(a.img)}
+ if(a.marca)marca(true);
 }
 
 function openDlg(w){

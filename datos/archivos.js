@@ -19,4 +19,5 @@ const FS={
  'D:':{k:'cd',err:'La unidad D: no está lista.\nInserte un disco e inténtelo de nuevo.'}
 };
 const NAMES={'C:':'Disco local (C:)','A:':'Disco de 3½ (A:)','D:':'Unidad de CD (D:)'};
-const BIN={};
+// Papelera: marca = acertijo escondido en el lienzo (la fecha de FECHA_TRAZOS, datos/imagenes.js)
+const BIN={'no olvidar.bmp':{k:'paint',app:'paint',marca:'fecha'}};

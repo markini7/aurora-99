@@ -1,7 +1,10 @@
 // Aurora 98 · chip/reacciones.js · Chip: cómo reacciona a lo que haces (programas, toques, arrastres, caricias)
 function chipEvent(type,w){
  if(!chipOn)return;
- if(type==='open'&&w.el&&w.app==='paint'&&(CM.paints===0||Math.random()<.45)){setTimeout(()=>{if(cmPaintShow(w))CM.paints++},650);return}
+ // con el archivo de la Papelera (w.chipMark) siempre acerca el pincel, pero no pinta
+ if(type==='open'&&w.el&&w.app==='paint'&&(w.chipMark||CM.paints===0||Math.random()<.45)){setTimeout(()=>{if(cmPaintShow(w)&&!w.chipMark)CM.paints++},650);return}
+ // la fecha del lienzo ya se lee: mira al reloj (solo si no ha ganado el Simón); true = lo ha hecho
+ if(type==='fecha'){if(SIMON.done||CM.scr||(cAct&&!cAct.soft&&cAct.name!=='lookAt'))return false;chipPlay('reojo');return true}
  if(type==='open'&&w.el){cLook=w.el;chipPlay('lookAt');
   const t=FRASES.abrir[w.app];
   if(t&&Math.random()<.5)setTimeout(()=>{if(chipOn&&(!cAct||cAct.name==='lookAt'))chipSay(t)},900)}

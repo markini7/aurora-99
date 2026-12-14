@@ -17,10 +17,15 @@ function cmCanPerform(){return chipOn&&CM.mode==='rest'&&!CM.busy&&!CM.flip&&!CM
 function cmPaintShow(w){
  if(!w.chipCv||w.chipGame()||!cmCanPerform())return false;
  const cv=w.chipCv;if(cv.width<150||cv.height<120)return false;
- let n;do n=Math.random()*C_DOODLES.length|0;while(n===CM.lastDoodle&&C_DOODLES.length>1);CM.lastDoodle=n;
- const sz=Math.min(58,cv.width*.2,cv.height*.3),ox=cv.width-sz-16,oy=cv.height-sz-14,segs=[];
- for(const st of C_DOODLES[n]){const pts=st.map(([a,b])=>[ox+a*sz,oy+b*sz]);segs.push({pts,down:true})}
- CM.scr={w,ph:'in',k:0,segs,si:0,pi:0,from:null,go:0,sx:CM.x,sy:CM.y,lp:null};
+ const segs=[];
+ // con el archivo de la Papelera no pinta: va al centro del lienzo, lo mira y se aparta (CM.scr.mira)
+ if(w.chipMark)segs.push({pts:[[cv.width*.5,cv.height*.45]]});
+ else{
+  let n;do n=Math.random()*C_DOODLES.length|0;while(n===CM.lastDoodle&&C_DOODLES.length>1);CM.lastDoodle=n;
+  const sz=Math.min(58,cv.width*.2,cv.height*.3),ox=cv.width-sz-16,oy=cv.height-sz-14;
+  for(const st of C_DOODLES[n]){const pts=st.map(([a,b])=>[ox+a*sz,oy+b*sz]);segs.push({pts,down:true})}
+ }
+ CM.scr={w,ph:'in',k:0,segs,si:0,pi:0,from:null,go:0,sx:CM.x,sy:CM.y,lp:null,mira:!!w.chipMark};
  CM.mode='script';CM.busy=true;CM.target=null;CM.after=null;CM.hops=0;CM.vx=CM.vy=0;cHush();
  chipMorph('brush',true);return true;
 }
@@ -49,7 +54,12 @@ function cmScriptStep(dt,t){
   if(!s.dur)s.dur=cmClamp(Math.hypot(gx-s.fx,gy-s.fy)/(s.ph==='go'?420:300),.18,1.1);
   const e=Math.min(1,s.k/s.dur),q=cEase(e),arc=s.ph==='go'?Math.sin(e*Math.PI)*-40*CK:Math.sin(e*Math.PI)*-10*CK;
   CM.x=s.fx+(gx-s.fx)*q;CM.y=s.fy+(gy-s.fy)*q+arc;CM.rot=cmClamp((gx-s.fx)/600,-.35,.35)*Math.sin(e*Math.PI);
-  if(e>=1){s.ph='draw';s.k=0;s.pi=0;s.u=0;s.dur=0;s.lp=seg.pts[0];if(s.si===0)CM.sqv+=2}
+  if(e>=1&&s.mira){s.ph='mira';s.k=0;s.fx=CM.x;s.fy=CM.y}
+  else if(e>=1){s.ph='draw';s.k=0;s.pi=0;s.u=0;s.dur=0;s.lp=seg.pts[0];if(s.si===0)CM.sqv+=2}
+ }
+ else if(s.ph==='mira'){ // quieto sobre el lienzo, un poco por encima, como dudando; luego se aparta sin pintar
+  const e=Math.min(1,s.k/.5);cmBrushPose(t,1,.25);CM.x=s.fx;CM.y=s.fy-14*cEase(e)*CK+2*Math.sin(s.k*3)*CK;CM.rot=0;
+  if(s.k>=1.8){s.ph='done';s.k=0;s.fy=CM.y}
  }
  else if(s.ph==='draw'){ // sigue el trazo a velocidad constante pintando en el lienzo
   const seg=s.segs[s.si];let adv=110*dt;

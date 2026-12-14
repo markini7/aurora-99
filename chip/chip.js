@@ -75,7 +75,9 @@ const CA={
    if(!this.d&&r>650){this.d=1;cmS('sniff')}
    if(!this.f&&r>1050){this.f=1;cmS('sniff')}
   }}},
- lookAt:{dur:2600,f(S){if(cLook&&cLook.isConnected){const r=cLook.getBoundingClientRect();S.target=[r.left+r.width/2,r.top+r.height/2]}}}
+ lookAt:{dur:2600,f(S){if(cLook&&cLook.isConnected){const r=cLook.getBoundingClientRect();S.target=[r.left+r.width/2,r.top+r.height/2]}}},
+ // de reojo y despacio hacia el reloj de la barra, sin más: un instinto (acertijo de la Papelera)
+ reojo:{dur:2400,f(S){const c=$('#clock');if(c){const r=c.getBoundingClientRect();S.target=[r.left+r.width/2,r.top+r.height/2];S.slow=1}}}
 };
 function chipPlay(n,auto){const d=CA[n];cAct={name:n,t0:performance.now(),...d,soft:!!(auto&&d.soft)};if(n!=='talk')cHush();if(n==='laugh')chipLaugh()}
 function chipShow(){
