@@ -98,7 +98,7 @@ document.addEventListener('pointerdown',e=>{
  track(ic,e,(dx,dy)=>{
   lx=x0+dx*S;ly=y0+dy*S;
   if(!fant){if(Math.hypot(dx,dy)<6)return;
-   fant=document.createElement('div');fant.className='cffant';fant.innerHTML=ic.innerHTML;scr.appendChild(fant)}
+   fant=document.createElement('div');fant.className='ic cffant';fant.innerHTML=ic.innerHTML;scr.appendChild(fant)}
   fant.style.left=((lx-sr.left)/S-42)+'px';fant.style.top=((ly-sr.top)/S-20)+'px';
   sobre=encima();$('.cfdrop',cw.el)&&$('.cfdrop',cw.el).classList.toggle('sobre',sobre);
  },()=>{

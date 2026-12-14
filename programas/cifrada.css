@@ -9,7 +9,7 @@
 .cfq{margin-bottom:5px}
 .cfin{width:100%;box-sizing:border-box;height:24px;padding:2px 5px;border:0;background:#fff;outline:none}
 /* icono que se arrastra hasta la carpeta */
-.cffant{position:absolute;z-index:99999;width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;pointer-events:none;font-size:11px;text-align:center}
+.cffant{color:#000;position:absolute;z-index:99999;width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;pointer-events:none;font-size:11px;text-align:center}
 #screen.cifpide .xview .ic{touch-action:none}
 /* descifrando */
 .cfdes{padding:40px 20px}

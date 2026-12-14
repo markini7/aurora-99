@@ -33,7 +33,6 @@ const MEMORIA_TXT={
  ],
 
  // 2.º fragmento: memoria de Sato. La sesión es «sato», así que cree que tú eres él.
- // Los recuerdos a medias de la pregunta secreta van en PREGUNTA.recuerdos (datos/cifrada.js); los dice detrás de estas.
  sato:[
   'Espera. Espera, espera...',
   'Este ordenador es de Sato.\nYo soy de Sato.',
@@ -41,7 +40,14 @@ const MEMORIA_TXT={
   'Perdona que no te conociera.\nEstoy un poco roto.',
   '¿Qué buscas? ¡Ah, claro!\nTu cartera.',
   '¿No te acuerdas de dónde\nla guardaste? Qué despistado.',
-  'Seguro que está en la carpeta\ndel candado. Tú lo guardabas todo ahí.'
+  'Seguro que está en la carpeta\ndel candado. Tú lo guardabas todo ahí.',
+  // recuerdo a medias para la pregunta secreta (PREGUNTA, datos/cifrada.js): sabe QUIÉN, no cómo se llamaba
+  'Qué raro. Me acuerdo\nde una cosa de antes de mí.',
+  'Alguien dormía encima del monitor.\nCasi encima de mí.',
+  'Estaba calentito ahí.\nY te miraba trabajar toda la noche.',
+  'Cuando llegué yo, se bajó.\nNo volvió a subir.',
+  '¿Cómo se llamaba?\nLo tengo en la punta de la lengua.',
+  'Bueno. Yo no tengo lengua.'
  ],
 
  // las dudas de Chip: entre el 2.º y el 3.º fragmento, de una en una, cuando lo ayudas con algo que Sato

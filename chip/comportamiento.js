@@ -5,7 +5,7 @@ function cmThink(t,idle){
  if(CM.busy||CM.mode!=='rest'||t<CM.next)return;
  if(HS.on&&HS.pos.chip&&!HS.pos.chip.found)return; // está sentado encima de una mina
  if(cAct&&['sleep','yawn','appear','wake','surprised','laugh','talk','dizzy','angry','wink','eyeroll','sneeze'].includes(cAct.name))return;
- if(cbal.classList.contains('show'))return;
+ if(cbal.classList.contains('show')||(typeof MEMORIA!=='undefined'&&MEMORIA.hablando))return; // no le pisa lo que cuenta de su memoria
  const w=cmActive(),onBar=!CM.surf||CM.surf.k==='bar';
  if(idle>36000){if(!onBar)cmStart('down');return}
  const peek=onBar&&w&&cmPeekable(w)&&!(t-(CM.lastPeek||-1e9)<20000),climb=onBar&&w&&cmClimbable(w);

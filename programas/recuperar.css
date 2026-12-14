@@ -1,19 +1,18 @@
 /* Recuperar archivos (programas/recuperar.js) */
-.rctop{display:flex;gap:12px;padding:10px 10px 4px;align-items:flex-start}
-.rcin{flex:1}
-.rcrow{display:flex;align-items:center;gap:6px;margin-top:6px}
-.rcdrv{flex:1;display:flex;align-items:center;gap:4px;background:#fff;padding:2px 4px}
+.rctop{display:flex;gap:12px;padding:10px 10px 4px;align-items:center}
+.rcrow{flex:1;display:flex;align-items:center;gap:6px}
+.rcdrv{flex:1;font:inherit}
 .rcst{min-height:16px;padding:2px 10px 0;white-space:nowrap;overflow:hidden}
 .rcbar{margin:2px 10px 6px}
-.rchd,.rcf{display:grid;grid-template-columns:1fr 64px 76px 58px;gap:6px;align-items:center}
-.rchd{margin:0 10px;padding:0 4px 0 26px}
+.rchd,.rcf{display:grid;grid-template-columns:1fr 130px 62px 74px 78px;gap:6px;align-items:center}
+.rchd{margin:0 10px;padding:0 6px 0 28px}
 .rchd span{box-shadow:inset -1px -1px #808080,inset 1px 1px #fff;padding:1px 4px}
 .rclist{margin:0 10px;background:#fff;height:120px;overflow:auto;padding:2px}
-.rcf{width:100%;border:0;background:none;padding:3px 4px;text-align:left;grid-template-columns:16px 1fr 64px 76px 58px}
-.rcf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rcf.mal span:last-child{color:#a00000}
-.rcf.on{background:#000080}.rcf.on span,.rcf.on.mal span:last-child{color:#fff}
+.rcf{width:100%;border:0;background:none;padding:3px 4px;text-align:left;grid-template-columns:16px 1fr 130px 62px 74px 78px}
+.rcf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.rcf.dañado span:last-child,.rcf.sobrescrito span:last-child{color:#a00000}
+.rcf.hecho{color:#555}.rcf.hecho span:last-child{font-style:italic}
+.rcf.on{background:#000080}.rcf.on span{color:#fff!important}
 .rcbot{display:flex;align-items:center;gap:6px;padding:8px 10px}
 .rcbot .status{flex:1;margin:0}
-.rclist .empty{padding:8px;color:#555}
-@media (pointer:coarse){.rcf{padding:7px 4px}.rclist{height:110px}}
+@media (pointer:coarse){.rcf{padding:7px 4px}}

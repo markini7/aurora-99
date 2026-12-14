@@ -28,7 +28,20 @@ Tercera tanda (sin commit):
   a los 400 ms. Chip gira la cara al calendario si está libre (`lookAt`).
 - Ficha 2 (pista fecha → calendario): cancelada por Producción, no empezada.
 
+Jornada 1, segunda parte (programador A, sin commit): memoria de Chip.
+- `chip/memoria.js` (nuevo): `MEMORIA` (frag, fallos, logros, tema, recuperar, cola). `memFallo(que)`, `memLogro(que)`
+  (no cuentan antes de instalar a Chip), `memFragmento(src)` (lo llama `fragment`; ignora repetidos).
+  Umbral `MEM_FALLOS=2`. Cola `memDecir(lineas,luego)`: Chip dice las líneas cuando está libre; si no está instalado,
+  `luego` se hace enseguida y las frases esperan. 1.er fragmento → `mostrarRecuperar()` (icono al escritorio y
+  li al final de «Herramientas del sistema», con `ACT.push`); 3.º → `memoriaTotal()` si existe.
+- Textos: `MEMORIA_TXT` {temaFallos, temaLogro, temaFragmento, ordenador, sato, total} (listas de frases).
+  Acceso: `RECUPERAR_ACCESO` {a, t, i, menu} en datos (lo pone Producción).
+- Fallos enganchados: mina que explota (buscaminas.js), Simón fallado (simon.js).
+
 ## Lo que he aprendido
+
+- Un icono nuevo en el escritorio no hay que engancharlo: `bindIcons` escucha en todo `desk`. En el menú Inicio
+  basta un `li` con `data-a` = `ACT.push(item)-1`.
 
 - Para revelar «lápiz sobre papel marcado», la máscara por píxeles en `dot()` basta: línea, rectángulo y pincel pasan por ahí.
 - La máscara se guarda con su propio ancho: si el lienzo cambia de tamaño no hay que rehacerla.
