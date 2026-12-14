@@ -29,6 +29,7 @@ cst.addEventListener('pointerdown',e=>{
   CM.x=cmClamp(nx+ox,CR,W-CR);CM.y=cmClamp(ny+oy,CR,cmGround())},
  ()=>{CM.hold=false;if(moved){cmRelease();chipSoltado();return}
   if(CM.pet){CM.pet=false;return}
+  if(typeof memPasar==='function'&&memPasar())return; // cuenta su memoria: pasa al globo siguiente
   if(CM.mode==='peek'){chipPlay('surprised');cmDuck()}
   else if(cAct&&cAct.name==='sleep')chipPlay('wake');
   else if(CM.flip){CM.flip=false;CM.angRest=0;CM.sqv-=3.5;cmS('pop');CM.busy=true}

@@ -10,7 +10,7 @@ const MEMORIA={
  tema:false,     // si Chip ya ha sacado el tema de su memoria
  recuperar:false,// si ya se ve el programa Recuperar archivos
  cola:[],        // lo que Chip tiene pendiente de decir: {lineas, luego}
- hablando:false,
+ hablando:false,pasar:null,tm:0, // globo siguiente y su temporizador (para saltar con un toque)
  dudas:0,dudaT:-1e9 // dudas ya dichas y cuándo la última
 };
 const MEM_FALLOS=2; // fallos que hacen falta para que saque el tema
@@ -56,12 +56,15 @@ function memSiguiente(){
  const it=MEMORIA.cola.shift();MEMORIA.hablando=true;let i=0;
  const una=()=>{
   if(i>=it.lineas.length||!chipOn){MEMORIA.hablando=false;if(it.luego)it.luego();setTimeout(memSiguiente,600);return}
-  const t=it.lineas[i++];chipSay(t);setTimeout(una,Math.max(3000,t.length*35+2200)+250);
+  const t=it.lineas[i++];chipSay(t);MEMORIA.pasar=una;clearTimeout(MEMORIA.tm);MEMORIA.tm=setTimeout(una,Math.max(3000,t.length*35+2200)+250);
  };
  una();
 }
 // si Chip aparece más tarde, dice lo que tenía pendiente
 setInterval(()=>{if(chipOn&&!MEMORIA.hablando&&MEMORIA.cola.length)memSiguiente()},2000);
+
+// un toque en Chip mientras cuenta su memoria pasa al globo siguiente (chip/reacciones.js)
+function memPasar(){if(!MEMORIA.hablando||!MEMORIA.pasar)return false;clearTimeout(MEMORIA.tm);MEMORIA.pasar();return true}
 
 /* ---------- Recuperar archivos aparece en el escritorio y en el menú Inicio ---------- */
 // RECUPERAR_ACCESO (datos) = {a:'programa', t:'nombre', i:'icono'}; lo pone Producción
