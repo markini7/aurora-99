@@ -18,8 +18,8 @@ function cmPaintShow(w){
  if(!w.chipCv||w.chipGame()||!cmCanPerform())return false;
  const cv=w.chipCv;if(cv.width<150||cv.height<120)return false;
  const segs=[];
- // con el archivo de la Papelera no pinta: va al centro del lienzo, lo mira y se aparta (CM.scr.mira)
- if(w.chipMark)segs.push({pts:[[cv.width*.5,cv.height*.45]]});
+ // con el archivo de la Papelera no pinta: va encima de la fecha escondida, la mira y se aparta (CM.scr.mira)
+ if(w.chipMark)segs.push({pts:[w.chipMark]});
  else{
   let n;do n=Math.random()*C_DOODLES.length|0;while(n===CM.lastDoodle&&C_DOODLES.length>1);CM.lastDoodle=n;
   const sz=Math.min(58,cv.width*.2,cv.height*.3),ox=cv.width-sz-16,oy=cv.height-sz-14;

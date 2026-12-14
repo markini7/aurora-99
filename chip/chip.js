@@ -88,7 +88,9 @@ function chipShow(){
 function chipHide(){chipOn=false;chipEl.classList.remove('on');cHush();cmRumble(0);cmScratch(0);cancelAnimationFrame(cRaf);cRaf=0}
 function chipInstall(){
  if(chipInstalled){if(!chipOn)chipShow();else chipSay(FRASES.vuelvo);return}
+ const ya=wins.find(x=>x.chipInst);if(ya){focus(ya);return} // ya se está instalando: una sola ventana
  makeWin({title:'Instalación de Chip',icon:'chip',w:340,dialog:true,center:true,body:(b,w)=>{
+  w.chipInst=true;
   b.innerHTML=`<div class="inst"><div class="mbx" style="padding:4px 0 0">${svg('chip',32)}<div class="mt">Instalando Chip, tu compañero...</div></div><div class="dlp sk"><span></span></div><div class="it" style="color:#404040">Copiando archivos...</div></div>`;
   const bar=$('.dlp span',b),it=$('.it',b),msgs=['Copiando archivos...','Copiando chip.dat...','Registrando compañero...','Casi listo...'];let k=0;
   const iv=setInterval(()=>{k+=4;bar.style.width=Math.min(100,k)+'%';it.textContent=msgs[Math.min(3,k/26|0)];if(k>=100){clearInterval(iv);setTimeout(()=>{close(w);chipShow()},400)}},80);

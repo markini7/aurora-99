@@ -13,12 +13,21 @@ Jornada 1 (14/12/2026): acertijo de la Papelera construido, sin commit (cierra P
 - `chip/chip.js`: animación `reojo` (ojos y giro lento hacia `#clock`, 2,4 s). `chip/reacciones.js`: evento `fecha`
   (no si SIMON.done ni si está ocupado; se reintenta en el trazo siguiente).
 
+Segunda tanda (rama `jornada-en-curso`, sin commit):
+- Chip duda encima de la fecha: `w.chipMark` es ahora el centro de la caja de la máscara ([x,y] del lienzo) o null.
+- Menú Inicio: `fitSub(li)` (sistema/escritorio.js) sube el submenú lo que se salga por debajo de `#bar`.
+- Calendario: en táctil, casillas de 58 lógicos (unos 36×36 px en el móvil) y ventana de 620 (`TACTIL`).
+- RUNMAP: `chip` y `chip.exe`. Instalador de Chip: la ventana lleva `w.chipInst` y no se abre otra.
+
 ## Lo que he aprendido
 
 - Para revelar «lápiz sobre papel marcado», la máscara por píxeles en `dot()` basta: línea, rectángulo y pincel pasan por ahí.
 - La máscara se guarda con su propio ancho: si el lienzo cambia de tamaño no hay que rehacerla.
 - `CM.paints` solo cuenta garabatos de verdad; si Chip está ocupado (rodando, en el aire) al abrir, no hace el gesto.
 - En el móvil, un toque abre los iconos (doble toque abre dos ventanas): en las pruebas, `tap()` una vez.
+
+- En el móvil la pantalla lógica es de 620 de alto (`ALTO`) y S ≈ 0,63: 1 px real ≈ 1,6 lógicos.
+- El garabato de Chip en el Dibujo normal a veces no sale (en 1 de cada 3 pruebas en el ordenador) aunque esté en reposo al abrir. Ya pasaba antes; no lo he cazado.
 
 ## Ideas para más adelante
 

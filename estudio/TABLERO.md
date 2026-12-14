@@ -15,11 +15,7 @@ Heredado de lo decidido en Aurora 98 (`docs/ESTADO.md`, «Decidido, sin hacer»)
 - Estudio de mercado y juegos parecidos (marketing).
 
 Fallos de la revisión de QA (2026-12-14):
-- Fallo QA (molesta, móvil 844×390): en el menú Inicio, Programas > Accesorios se sale por abajo de la pantalla; WordPad queda fuera y no se puede pulsar, y Mapa de caracteres queda medio tapado por la barra. Repetir: Inicio > Programas > Accesorios en el móvil apaisado. Los submenús siempre se abren hacia abajo (`.menu .menu{top:-3px}` en `sistema/sistema.css`); deberían subir para caber, como en Windows 98 (programación).
-- Fallo QA (molesta, móvil): las casillas del calendario de Fecha y hora miden unos 18×15 px en pantalla; para el Simón dice (6 días seguidos con el dedo) son demasiado pequeñas y es fácil fallar. Repetir: reloj de la barra > abril de 1998 > 21, en el móvil (programación + arte).
 - Fallo QA (detalle, ambos): no se nota que empieza el Simón dice: al pulsar el 21 el día ni siquiera queda marcado y durante casi un segundo no pasa nada; Chip tampoco reacciona. Repetir: elegir 21/04/1998 en Fecha y hora (diseño).
-- Fallo QA (detalle, ambos): abrir chip.exe dos veces seguidas antes de que termine la instalación abre dos ventanas de «Instalación de Chip» (una encima de otra). No rompe nada: Chip sale una vez. Repetir: doble clic (o dos toques) dos veces en chip.exe (programación; `chipInstall` en `chip/chip.js` no mira si ya hay un instalador abierto).
-- Fallo QA (detalle, ambos): en Ejecutar, escribir «chip» o «chip.exe» dice «No se encuentra». Es lo primero que probaría alguien que acaba de descargar chip.exe. Repetir: Inicio > Ejecutar > chip (falta en `RUNMAP`, `datos/escritorio.js`) (programación).
 - Fallo QA (detalle, ambos): la bandera del Buscaminas, en pequeño, parece un «1» rojo; en la captura del Álbum el patrón se puede leer como números y no como banderas (arte).
 - Fallo QA (detalle, ambos): en el Correo, «Bandeja de entrada (1)» se corta en la columna izquierda («(1» sin cerrar) (programación).
 - Pregunta QA (detalle): el juego se llama Aurora 99 pero dentro todo dice Aurora 98 (ScanDisk, inicio de sesión, banda del menú Inicio, «Acerca de»). ¿Es a propósito? (narrativa/producción).
@@ -33,4 +29,6 @@ Fallos de la revisión de QA (2026-12-14):
 ## En revisión
 
 ## Hecho
+- Fallos QA arreglados (programación, 2026-12-14): submenús del menú Inicio que suben para caber; casillas del calendario más grandes en táctil (unos 36×36 px en el móvil); «chip» y «chip.exe» en Ejecutar; una sola ventana de instalación de Chip.
+- Dibujo de la Papelera: Chip duda encima de la fecha escondida, no en el centro del lienzo (programación, revisión de diseño).
 - Revisión completa del juego como jugador nuevo, en ordenador y móvil (QA, 2026-12-14): fallos arriba, en «Por hacer».

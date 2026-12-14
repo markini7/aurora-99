@@ -28,7 +28,8 @@ function paint(b,w,a={}){
  let mk=null;
  const fillB=$('[data-t="fill"]',b);
  function marca(on){
-  mk=on?mascara():null;w.chipMark=!!mk;w.relojVisto=false;
+  mk=on?mascara():null;w.chipMark=mk?[(mk.x0+mk.x1)/2,(mk.y0+mk.y1)/2]:null; // centro de la fecha, donde duda Chip
+ w.relojVisto=false;
   fillB.style.display=mk?'none':''; // con el acertijo no hay bote de relleno
   if(mk&&tool==='fill')$('[data-t="pen"]',b).click();
  }

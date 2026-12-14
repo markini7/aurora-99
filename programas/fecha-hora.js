@@ -39,4 +39,5 @@ function datewin(b,w){
 
 
 // registro: así se abre este programa (openApp('date'))
-APPS.date=()=>makeWin({title:'Fecha y hora',icon:'clock',w:410,dialog:true,center:true,body:datewin});SINGLE.date=1;
+APPS.date=()=>makeWin({title:'Fecha y hora',icon:'clock',w:TACTIL?620:410, // en pantallas táctiles, casillas más grandes (fecha-hora.css)
+ dialog:true,center:true,body:datewin});SINGLE.date=1;

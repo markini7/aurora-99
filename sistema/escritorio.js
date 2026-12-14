@@ -13,14 +13,21 @@ smenu.innerHTML='<div class="banner"><span><b>Aurora</b> 98</span></div>'+mk(STA
 const startB=$('#start');startB.innerHTML=svg('logo',20)+'Inicio';
 function closeStart(){smenu.classList.remove('show');startB.classList.remove('on');smenu.querySelectorAll('li.open').forEach(x=>x.classList.remove('open'))}
 startB.onclick=()=>{if(smenu.classList.contains('show'))closeStart();else{closeDD();smenu.classList.add('show');startB.classList.add('on')}};
+// un submenú que no cabe por abajo sube hasta quedar encima de la barra de tareas (como en Windows 98)
+function fitSub(li){
+ const ul=li.querySelector(':scope>.menu');if(!ul)return;ul.style.top='';
+ const r=ul.getBoundingClientRect(),sr=scr.getBoundingClientRect(),lim=$('#bar').getBoundingClientRect().top,over=r.bottom-lim;
+ if(over>0)ul.style.top=Math.max(-3-over/S,(sr.top-li.getBoundingClientRect().top)/S)+'px';
+}
 smenu.addEventListener('click',e=>{
  const li=e.target.closest('li');if(!li||li.classList.contains('sep'))return;
  const it=ACT[li.dataset.a];
- if(it.sub){const was=li.classList.contains('open');[...li.parentElement.children].forEach(x=>{x.classList.remove('open');x.querySelectorAll('li.open').forEach(y=>y.classList.remove('open'))});if(!was)li.classList.add('open');return}
+ if(it.sub){const was=li.classList.contains('open');[...li.parentElement.children].forEach(x=>{x.classList.remove('open');x.querySelectorAll('li.open').forEach(y=>y.classList.remove('open'))});if(!was){li.classList.add('open');fitSub(li)}return}
  closeStart();if(it.a)openApp(it.a);if(it.fn)it.fn();
 });
 smenu.addEventListener('pointerover',e=>{
  if(e.pointerType!=='mouse')return;const li=e.target.closest('li');if(!li)return;
+ if(li.classList.contains('sub'))fitSub(li);
  [...li.parentElement.children].forEach(x=>{if(x!==li){x.classList.remove('open');x.querySelectorAll('li.open').forEach(y=>y.classList.remove('open'))}});
 });
 document.addEventListener('pointerdown',e=>{
