@@ -26,7 +26,8 @@ function simonStart(cal,nd,end){
  // entrada: mientras dura, busy sigue a true y los toques no cuentan
  function entrada(d){
   const E=SIMON_ENTRADA,c=day(d),paso=E.on+E.off;cal.classList.add('sintro');
-  for(let i=0;i<E.veces;i++)later(()=>{if(!c)return;c.classList.add('sl');simonTone(d,E.on/1000,i*E.sube);later(()=>c.classList.remove('sl'),E.on)},i*paso);
+  const parpadeo=i=>{if(!c)return;c.classList.add('sl');simonTone(d,E.on/1000,i*E.sube);later(()=>c.classList.remove('sl'),E.on)};
+  parpadeo(0);for(let i=1;i<E.veces;i++)later(()=>parpadeo(i),i*paso); // el primero, al instante
   later(()=>cal.classList.remove('sintro'),E.veces*paso);
   later(()=>round(E.pausa),E.veces*paso);
   // Chip, si está libre, gira la cara hacia el calendario (sin moverse ni hablar)
