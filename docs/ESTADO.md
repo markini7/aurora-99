@@ -72,6 +72,14 @@ tras apagar; se ve entero con `?arranque` al final de la dirección)
 - Arreglos de la jornada 1: en el móvil los submenús del menú Inicio ya caben en pantalla y las casillas del
   calendario son el doble de grandes; «chip» en Ejecutar abre chip.exe; abrir chip.exe dos veces mientras se instala
   no saca dos ventanas.
+- **Primera mitad entera (jornada 1, sin revisión completa de QA):** memoria de Chip (`chip/memoria.js`, textos en
+  `datos/memoria.js`): con 2 fallos, un logro o un fragmento Chip saca el tema; 1.er fragmento → aparece **Recuperar
+  archivos** (`programas/recuperar.js`): recupera `llave.key` (la pieza), `escaneo2.bmp` (gato negro sobre el monitor,
+  sin cabeza) y relleno; 2.º fragmento → recuerdos de Sato (tocar a Chip pasa globos). Álbum «Casa» con dos gatos
+  negros (Kernel y Mochi, fotos reales en `imagenes/`). Soltar a Chip sobre una foto: miedo con Kernel y el escaneo,
+  gusto con Mochi. Carpeta **Privado** (`programas/cifrada.js`, `datos/cifrada.js`): pieza + «¿Quién vigila mi
+  ordenador?» → Kernel; cada respuesta mala bloquea 2 minutos; dentro, el diario de Sato (8 entradas; la última da el
+  3.er fragmento) y `desinstalar.exe` (aún no hace nada).
 
 ## Decidido, sin hacer
 

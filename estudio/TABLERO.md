@@ -34,3 +34,4 @@ Fallos de la revisión de QA (2026-12-14):
 
 - Por hacer: el toque en el borde de arriba del lienzo del Dibujo no pinta en el móvil (programación).
 - Antes de publicar fuera: comprobar licencias de las fotos del álbum Casa (el jardín sin verificar) y poner en créditos «foto base de escaneo2: Vmenkov, CC BY-SA» (arte).
+- PRIMERO en la próxima jornada: QA de la primera mitad entera (se cortó al cerrar la jornada 1).
