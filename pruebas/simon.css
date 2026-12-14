@@ -4,3 +4,6 @@
 .cal .sl{background:#ffd800!important;color:#000!important;box-shadow:inset 0 0 0 2px #000080}
 .cal.sfail [data-d]{background:#c00000;color:#fff}
 .cal.swin [data-d]{background:#008080;color:#fff}
+/* mientras se juega, la rejilla lleva un marco azul marino; en la entrada, los demás días se apagan un momento */
+.cal.simon{outline:2px solid #000080}
+.cal.sintro [data-d]:not(.sl){opacity:.35;transition:opacity .1s}

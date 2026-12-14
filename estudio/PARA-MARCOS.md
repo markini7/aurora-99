@@ -28,10 +28,12 @@ alguien que salió mal; C) el recordatorio de una contraseña que dejó de servi
 **Recomendación del equipo:** A, porque encaja con el giro final y puede volver a salir en el diario.
 **Respuesta de Marcos:**
 
-### 4. ¿Aurora 98 o Aurora 99 dentro del juego? (14/12, QA)
-El proyecto se llama Aurora 99, pero el sistema operativo de dentro sigue llamándose Aurora 98.
-**Recomendación del equipo:** dejar Aurora 98 dentro (es el sistema de 1998 de Sato) y usar Aurora 99 solo como
-nombre del proyecto, hasta que se decida el nombre comercial con marketing.
+### 4. Nombre (14/12, QA y marketing)
+Dentro del juego el sistema se llama Aurora 98 y el proyecto Aurora 99. Marketing ha comprobado que no hay juegos
+con esos nombres, pero «Aurora» está muy usado (más de seis juegos en Steam, Amazon Aurora...) y nadie nos encontraría
+al buscar.
+**Recomendación del equipo:** el sistema de dentro sigue siendo Aurora 98 (QA) o pasa a Aurora 99 (marketing): el
+equipo no se pone de acuerdo, decide tú. Para vender, buscar más adelante un título propio que se pueda encontrar.
 **Respuesta de Marcos:**
 
 ### 5. Chip curioso que husmea en las cosas de Sato (14/12, diseño)
