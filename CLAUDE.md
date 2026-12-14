@@ -14,17 +14,24 @@ videojuegos** formado por Claude. Aurora 98 no se toca desde aquí: es el origin
 
 ## Libertad del equipo
 
-El equipo tiene libertad total para hacer avanzar el juego: propone, decide, construye, revisa y mejora sin pedir
-permiso. La única excepción son los **grandes aspectos**, que Producción lleva a Marcos en `estudio/PARA-MARCOS.md`
-con una recomendación, y no se ejecutan hasta que él responda:
+Aurora 99 es una prueba de Marcos para ver si el estudio funciona solo. El equipo **hace el juego**: inventa la
+historia, los acertijos, los textos y el contenido, lo construye y lo revisa, sin pedir permiso antes.
 
-- La historia principal: quién es Sato, qué es Chip, el final, la estructura de las dos mitades.
-- Quitar o cambiar de raíz algo que hizo Marcos en Aurora 98 (está en `docs/ESTADO.md`, apartado Hecho).
-- La personalidad de Chip.
-- Idioma del juego, nombre, plataforma, precio, fecha de lanzamiento y cualquier gasto de dinero.
-- Publicar algo fuera del repositorio (tiendas, redes, prensa).
+Marcos no quiere aprobar cada cosa, pero tampoco que se llegue al final sin consultarle. Por eso:
+- **Se decide y se construye; Marcos veta después.** Al cerrar cada jornada, Producción le cuenta las decisiones
+  grandes que se han tomado («hemos decidido que Sato...») para que las corrija si no le gustan.
+- **Solo se espera a Marcos** antes de: publicar fuera del repositorio, gastar dinero, cambiar el idioma o el nombre
+  del juego, y borrar algo que hizo él en Aurora 98. Para eso, se pregunta y se trabaja en otra cosa mientras.
 
-Mientras una decisión grande espera respuesta, el equipo sigue con otras cosas; nunca se queda parado.
+## Calidad: lo que Marcos no tolera
+
+- **Tratar al jugador como tonto.** El público es adulto y juega escape rooms. Nada de pistas para lo obvio (una
+  fecha lleva al calendario; un archivo raro se abre). Las pistas son para lo que de verdad atasca.
+- **Ir lento.** Una jornada de dos horas tiene que mover el juego de verdad: varias piezas a la vez, no una.
+- **Chapuzas.** Lo que se enseña funciona en ordenador y en móvil, y está probado.
+
+Antes de dar por buena una propuesta de cualquier departamento, Producción se pregunta: «¿Esto lo pediría un
+jugador? ¿Marcos lo vería una gilipollez?». Si la respuesta es sí, se descarta sin construirla.
 
 ## Cómo trabaja el estudio
 

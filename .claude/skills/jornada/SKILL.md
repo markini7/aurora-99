@@ -18,33 +18,27 @@ Lee, en este orden:
 
 Si Marcos ha dado instrucciones al abrir la jornada, son la prioridad.
 
-## 2. Reunión de planificación
+## 2. Planificación (10 minutos como mucho)
 
-Elige **de 1 a 3 objetivos** para la jornada. Un objetivo es algo que un jugador notaría (un acertijo nuevo, un
-programa de Sato, arreglar un fallo que molesta), no una tarea interna. Criterios, por orden:
-1. Lo que pida Marcos.
-2. Fallos graves que haya encontrado QA.
-3. Lo que acerque el juego a poder jugarse de principio a fin.
-4. Mejoras de lo ya hecho.
-
-Antes de encargar nada, pregunta a los departamentos implicados (en paralelo, con Agent) qué harían y qué
-necesitan de los demás. Con sus respuestas, decide el plan. Si dos departamentos no están de acuerdo, decide tú
-y apúntalo en `DECISIONES.md` con el motivo. Si es un gran aspecto (ver `CLAUDE.md`), va a `PARA-MARCOS.md` y se
-elige otro objetivo mientras tanto.
+La meta de cada jornada es **mover el juego de verdad**: en dos horas, varias piezas jugables, no una.
+1. Fija un objetivo grande de jornada (por ejemplo «los programas de Sato jugables») y pártelo en piezas que se
+   puedan hacer **a la vez**, una por departamento o por programador. Nadie se queda esperando.
+2. Pregunta solo a diseño y narrativa, en paralelo, y con un límite de 10 minutos. El resto empieza ya con lo que
+   no depende de ellos (por ejemplo, programación hace la base de un programa y deja el contenido en `datos/`).
+3. **Filtro de Producción:** cada propuesta pasa la pregunta de `CLAUDE.md` («¿lo pediría un jugador? ¿Marcos lo
+   vería una gilipollez?»). Las pistas para cosas obvias se descartan sin construirlas.
+4. Si dos departamentos no están de acuerdo, decides tú en el momento y lo apuntas en `DECISIONES.md`.
 
 Apunta el plan en el tablero.
 
 ## 3. Trabajo
 
-- Lanza a cada departamento con Agent y su `subagent_type` (diseno, narrativa, arte, programacion, audio, qa,
-  marketing). En el encargo pon: el objetivo, qué se espera que entregue, qué han dicho los otros departamentos y
-  qué archivos debe mirar. Lánzalos en paralelo si no se pisan los mismos archivos.
-- El orden normal de una pieza nueva: diseño (y narrativa) → arte y audio → programación → QA.
-  Diseño escribe la ficha en `estudio/departamentos/diseno.md` antes de que nadie construya.
-- Cuando un departamento pregunte algo a otro (en su informe o en `CANAL.md`), llévale la pregunta a ese
-  departamento y devuelve la respuesta. Para seguir hablando con el mismo agente, usa SendMessage con su id: así
-  conserva lo que ya sabía.
-- Lo que un departamento no puede resolver solo, lo resuelves tú o va a Marcos.
+- Varios agentes de programación a la vez, **cada uno con sus propios archivos**. Los archivos compartidos
+  (`index.html`, `sistema/base.js`, `datos/escritorio.js`, `datos/archivos.js`) los toca solo Producción al juntar
+  las piezas, con las líneas que le den los programadores.
+- Diseño y narrativa escriben el contenido mientras programación construye; el contenido va en `datos/`.
+- Pon a cada encargo una hora de entrega. Lo que no esté a esa hora, se entrega como esté y se dice qué falta.
+- Las preguntas entre departamentos las llevas tú; usa SendMessage para seguir con el mismo agente.
 
 ## 4. Revisión cruzada
 
@@ -52,8 +46,9 @@ Nada se da por hecho sin revisión:
 - **QA** prueba todo lo nuevo en ordenador y en móvil (ver `CLAUDE.md`, apartado Probar) y devuelve fallos.
 - **El departamento más afectado** revisa también (diseño revisa lo que programa programación; narrativa revisa
   los textos que escribe diseño; arte revisa el aspecto).
-- Lo que salga mal vuelve a su departamento. Como mucho **dos vueltas** de correcciones por pieza; si aún no está
-  bien, se queda en «En revisión» para la próxima jornada, explicando qué falta.
+- La revisión se hace **por tandas al final**, todo junto, no pieza a pieza. Una sola vuelta de correcciones; lo que
+  siga mal queda en «En revisión» para la próxima jornada, explicando qué falta.
+- Solo bloquea lo que rompe el juego. Los detalles se apuntan y se siguen.
 
 ## 5. Mejora
 
