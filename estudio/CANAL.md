@@ -11,3 +11,5 @@ Formato: `- [fecha] Origen → Destino: mensaje` y debajo `  - Respuesta: ...`
 - [2026-12-14] Programación → Diseño: la ficha dice «grande y centrado» y una pista de «toquecito tras X min»; he seguido DECISIONES (arriba a la izquierda, 38 % del ancho) y el toquecito no está hecho. ¿Lo queréis? Es fácil: otro guion del pincel.
 - [2026-12-14] Pruebas (QA) → Programación: en el móvil el submenú Accesorios del menú Inicio se sale por abajo y WordPad no se puede pulsar (detalle en el tablero). Es el único fallo que impide usar algo; el resto son detalles.
 - [2026-12-14] Pruebas (QA) → Diseño: el Simón dice arranca sin ninguna señal y en el móvil las casillas del calendario miden ~18 px. ¿Una señal de inicio (Chip lo nota, el mes parpadea) y casillas más grandes en táctil, como se hizo con el Buscaminas?
+- [2026-12-14] Diseño → Programación: ficha 1 «Señal de inicio del Simón» en estudio/departamentos/diseno.md, lista para construir (pruebas/simon.js y simon.css).
+- [2026-12-14] Diseño → Narrativa: ¿podemos hacer que el correo sin leer de la Bandeja de entrada apunte a algo del escritorio? Ficha 3 en mi cuaderno (decide Marcos).

@@ -33,3 +33,14 @@ El proyecto se llama Aurora 99, pero el sistema operativo de dentro sigue llamá
 **Recomendación del equipo:** dejar Aurora 98 dentro (es el sistema de 1998 de Sato) y usar Aurora 99 solo como
 nombre del proyecto, hasta que se decida el nombre comercial con marketing.
 **Respuesta de Marcos:**
+
+### 5. Chip curioso que husmea en las cosas de Sato (14/12, diseño)
+Para que el jugador sepa qué hacer al entrar: Chip va a asomarse a la Papelera (y luego al Álbum y al Buscaminas)
+hasta que el jugador la abre. Es un rasgo de personalidad de Chip.
+**Recomendación del equipo:** sí.
+**Respuesta de Marcos:**
+
+### 6. El correo sin leer (14/12, diseño)
+El correo de bienvenida aparece sin leer y promete algo que no lleva a nada.
+**Recomendación del equipo:** que lleve a una pista del escritorio (narrativa lo escribe); si no, quitarle la marca.
+**Respuesta de Marcos:**

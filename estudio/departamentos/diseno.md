@@ -2,6 +2,8 @@
 
 ## En qué estoy
 
+Jornada 1, segunda tanda: fichas de señal del Simón (construir ya), pista fecha→calendario y rumbo al entrar (abajo).
+
 Jornada 1 (14/12/2026): ficha del acertijo de la Papelera (rama del Dibujo). Borrador abajo, pendiente de
 narrativa (nombre del archivo, por qué lo borró Sato) y arte (letra de la fecha).
 
@@ -28,10 +30,68 @@ narrativa (nombre del archivo, por qué lo borró Sato) y arte (letra de la fech
 - **Gesto perdido:** si Chip está ocupado al abrir, no hace el gesto. No es grave (es una pista de tres). Otra
   jornada: reintentarlo una vez cuando quede libre, si el archivo sigue abierto.
 
+### Ficha 1 · Señal de inicio del Simón (para construir YA, jornada 1)
+
+Problema (QA): al pulsar el 21 el día no queda marcado (`.cal.simon .td{background:none}` le quita el resaltado) y
+pasan ~800 ms en silencio (`later(round,300)` + 500 ms de la primera ronda). Parece que no ha pasado nada.
+
+- **Cuándo:** al elegir 21/04/1998 en Fecha y hora y solo si `!SIMON.done` (como ahora).
+- **Qué ve y oye (unos 0,9 s, sin texto):**
+  1. Al instante, el 21 se ilumina en el amarillo del Simón (`sl`) y suena su nota (`simonTone(21)`).
+  2. Parpadea tres veces (encendido 120 ms / apagado 100 ms), cada vez con la nota un poco más aguda: «se ha
+     despertado algo».
+  3. A la vez, el calendario entero cambia de modo: los demás días se atenúan un momento y la rejilla gana un marco
+     azul marino de 2 px (el mismo del `sl`) que **se queda mientras dure el juego**. Es la señal permanente de
+     «esto ya no es un calendario normal»; se quita en `stop()`, al ganar y al tocar las flechas.
+  4. Pausa de 400 ms y empieza la primera ronda (el primer día que se ilumina puede ser cualquiera).
+- **Cómo sabe que va bien:** el marco sigue ahí; cada ronda alarga la serie. El fallo (rojo + error) ya se entiende.
+- **No hace falta:** cambiar el título de la ventana ni que Chip hable. Opcional si es barato: Chip, si está libre,
+  gira la cara hacia la ventana (sin moverse ni decir nada).
+- **Archivos:** `pruebas/simon.js` (intro antes de `round()` dentro de `simonStart`; tiempos nuevos), `pruebas/simon.css`
+  (clase de marco, p. ej. `.cal.simon{box-shadow:0 0 0 2px #000080}`, y atenuado breve `.cal.sintro [data-d]`).
+  `programas/fecha-hora.js` no cambia.
+- **Probar:** ordenador y móvil; que el parpadeo se vea en el móvil (casillas de 36 px) y que tocar durante la intro
+  no cuente (`busy` sigue a true hasta que acabe la primera ronda).
+
+### Ficha 2 · Pista fecha → calendario más visible (otra jornada)
+
+Compatible con narrativa: Chip no recuerda, actúa por instinto, no habla de ello.
+- **Escalera de tres peldaños**, cada uno solo si el jugador aún no ha abierto Fecha y hora tras destapar la fecha:
+  1. (ya hecho) Al destapar más de la mitad, mirada de reojo al reloj. Hacerla algo más larga (1,5 s) y que la
+     cara gire de verdad hacia abajo a la derecha: hoy casi no se ve.
+  2. A los 45 s: Chip baja rodando a la barra y se queda junto al reloj (el «rincón cómodo», ya en el tablero),
+     mirándolo. Al llegar, el reloj muestra su globito de sistema con la fecha en números (como Win98 al pasar el
+     ratón). Es el sistema quien dice «fecha», no Chip.
+  3. A los 2 min: Chip da un golpecito al reloj (como a un aparato que no va) y se ríe flojito. El reloj ya abre
+     Fecha y hora al pulsarlo; el gesto enseña que se puede pulsar.
+- Se cancela al abrir Fecha y hora. Una vez por partida.
+- **Archivos:** `chip/comportamiento.js` y `chip/movimiento.js` (ir al reloj), `programas/dibujo.js` (temporizadores),
+  `sistema/escritorio.js` (globito del reloj), `chip/chip.css`.
+
+### Ficha 3 · Rumbo nada más entrar (otra jornada)
+
+Principio: el escritorio debe tener **una sola cosa fuera de sitio** y Chip debe mirarla.
+- **Papelera llena:** icono de Papelera con papeles (como Win98 cuando no está vacía). En un escritorio limpio es lo
+  único «sucio». Barato y sin historia.
+- **Curiosidad de Chip:** tras el saludo, en su primer rato libre, Chip rueda hasta la Papelera, se asoma, se
+  aparta, y vuelve a hacerlo de vez en cuando hasta que el jugador la abra. Luego hace lo mismo con el Álbum y el
+  Buscaminas (las otras ramas). Sin hablar. *Para Marcos:* es un rasgo de personalidad (Chip curioso, que husmea las
+  cosas de Sato); recomiendo aprobarlo porque es la pista que menos rompe el juego.
+- **El correo sin leer** («Bandeja de entrada (1)») atrae y es un callejón sin salida (bienvenida genérica). *Para
+  Marcos (historia):* que ese correo sin leer sea de alguien cercano a Sato y apunte, sin explicar, a algo del
+  escritorio. Si no, quitarle la marca de no leído para no prometer lo que no da.
+- **Sin tutoriales ni flechas.** Si a los 3 min no ha abierto nada de las ramas, Chip repite la visita a la Papelera
+  con más insistencia (empuja el icono un poco).
+- **Archivos:** `sistema/base.js` (icono Papelera llena), `sistema/escritorio.js`, `chip/comportamiento.js`
+  (`cmThink`: objetivo de curiosidad), `datos/correo.js`.
+
 ## Lo que he aprendido
 
 - Una fecha con día > 12 evita la ambigüedad DD/MM frente a MM/DD (público inglés).
 - El comportamiento habitual de Chip es la mejor pista: romper su rutina avisa sin palabras.
+- Toda pista que cambia el estado de un programa necesita una señal inmediata (< 150 ms) y otra que dure mientras
+  dure el cambio; si no, el jugador cree que no ha pasado nada (lección del Simón).
+- Las pistas suben por peldaños de tiempo y se cancelan al acertar: el jugador rápido no ve ninguna.
 
 ## Ideas para más adelante
 
