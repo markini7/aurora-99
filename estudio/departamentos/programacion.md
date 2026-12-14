@@ -54,6 +54,12 @@ Jornada 1, segunda parte (programador C, sin commit): carpeta cifrada y diario.
   dentro de la carpeta, no en Mis documentos). Clave = archivo de Mis documentos con `pieza:1` (lo copia recuperar.js).
 - `datos/cifrada.js`: `PREGUNTA.huellas` (SHA-256 normalizado) en vez de `respuestas`; bloque `CIFRADA` con los textos.
 
+- Gatos (ficha C v2): `chipSoltado()` al soltar a Chip tras arrastrarlo (chip/reacciones.js). Con 2 fragmentos o más
+  y la ventana de arriba en el punto de suelta enseñando una imagen con `chip:'miedo'|'gusto'` (foto del álbum vía
+  `w.foto` en programas/fotos.js, o `w.img` del Dibujo buscado en IMGS y RECUPERABLES), reacciona al tocar suelo:
+  `CA.miedo` (encoge, tiembla, mira la ventana y se va rodando deprisa) o `CA.gusto` (ojos felices, rueda a la
+  ventana y dos saltitos). Sin hablar.
+
 ## Lo que he aprendido
 
 - En táctil, dos toques seguidos dan click, click y dblclick: un diálogo con los dos oyentes llama dos veces a
