@@ -48,7 +48,7 @@ function memTema(por){
 /* ---------- Chip dice las cosas en orden, cuando está libre ---------- */
 // luego: lo que pasa al terminar de hablar (si Chip no está, pasa enseguida igualmente)
 function memDecir(lineas,luego){MEMORIA.cola.push({lineas,luego});memSiguiente()}
-const memLibre=()=>chipOn&&!CM.scr&&(!cAct||cAct.soft||cAct.name==='lookAt'||cAct.name==='talk');
+const memLibre=()=>chipOn&&!CM.scr&&!cbal.classList.contains('show')&&(!cAct||cAct.soft||cAct.name==='lookAt');
 function memSiguiente(){
  if(MEMORIA.hablando||!MEMORIA.cola.length)return;
  if(!chipOn){const it=MEMORIA.cola[0];if(it.luego){it.luego();it.luego=null}return} // lo dirá cuando aparezca

@@ -33,3 +33,4 @@ Fallos de la revisión de QA (2026-12-14):
 - Revisión completa del juego como jugador nuevo, en ordenador y móvil (QA, 2026-12-14): fallos arriba, en «Por hacer».
 
 - Por hacer: el toque en el borde de arriba del lienzo del Dibujo no pinta en el móvil (programación).
+- Antes de publicar fuera: comprobar licencias de las fotos del álbum Casa (el jardín sin verificar) y poner en créditos «foto base de escaneo2: Vmenkov, CC BY-SA» (arte).

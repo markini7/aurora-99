@@ -27,7 +27,7 @@ cst.addEventListener('pointerdown',e=>{
   const ivx=(nx-lx)/k,ivy=(ny-ly)/k;CM.dvx=CM.dvx*.55+ivx*.45;CM.dvy=CM.dvy*.55+ivy*.45;lx=nx;ly=ny;CM.lt=now;
   if(Math.hypot(ivx,ivy)>260){const d=Math.abs(ivx)>Math.abs(ivy)?(ivx>0?1:2):(ivy>0?3:4);if(CM.shDir&&d!==CM.shDir&&((d<3)===(CM.shDir<3)))CM.shk+=1;CM.shDir=d}
   CM.x=cmClamp(nx+ox,CR,W-CR);CM.y=cmClamp(ny+oy,CR,cmGround())},
- ()=>{CM.hold=false;if(moved){cmRelease();return}
+ ()=>{CM.hold=false;if(moved){cmRelease();chipSoltado();return}
   if(CM.pet){CM.pet=false;return}
   if(CM.mode==='peek'){chipPlay('surprised');cmDuck()}
   else if(cAct&&cAct.name==='sleep')chipPlay('wake');
@@ -61,4 +61,51 @@ function cmFace(St,t){
  if(CM.flip){St.eye=.85;St.mouth='o';St.look=[0,0]}
  if(CM.lie){St.eye=.22;St.blink=0;St.mouth='small';St.look=[0,.1];St.eyeMode='';
   if(t>CM.lie&&CM.mode==='rest'){CM.lie=0;CM.angRest=0;CM.sqv-=3;cmS('pop');setTimeout(()=>chipEl.classList.remove('sick'),400);CM.next=t+4000}}
+}
+
+/* ---------- los gatos: soltarlo encima de una imagen marcada (ficha C v2 de diseño) ----------
+   Tras el 2.º fragmento, si el jugador arrastra a Chip y lo suelta sobre una ventana que enseña una imagen con
+   chip:'miedo' (Kernel) o chip:'gusto' (Mochi), Chip reacciona sin hablar al tocar suelo. Nunca por pasar cerca.
+   La marca va en los datos: en la foto del álbum (ALBUM_CASA), en IMGS o en RECUPERABLES (escaneo2.bmp). */
+CA.miedo={dur:2600,f(S,p,e){const k=Math.min(1,e/180,(2600-e)/400);
+ S.scale=1-.2*k;S.sx=1+.04*k;S.sy=1-.06*k;S.wobble=4*k;S.shake=1.2*k;S.eyeW=1.25;S.mouth=e<1600?'small':'flat';S.blink=0;
+ if(this.w&&this.w.isConnected){const r=this.w.getBoundingClientRect();S.target=[r.left+r.width/2,r.top+r.height/2]}}};
+CA.gusto={dur:3200,f(S,p,e){S.eyeMode='happy';S.mouth='smile';S.bob=-2*Math.abs(Math.sin(e/160));S.look=[.1*Math.sin(e/420),-.1]}};
+// qué marca tiene la imagen que enseña la ventana w ('miedo', 'gusto' o nada)
+function chipMarcaImg(w){
+ const de=k=>k&&((IMGS[k]&&IMGS[k].chip)||(typeof RECUPERABLES!=='undefined'&&(RECUPERABLES.find(r=>r.img===k)||{}).chip));
+ if(w.app==='photos')return w.foto&&(w.foto.chip||de(w.foto.img));
+ if(w.app==='paint')return de(w.img);
+}
+// lo llama el arrastre al soltarlo
+function chipSoltado(){
+ if(typeof MEMORIA==='undefined'||MEMORIA.frag.length<2)return;
+ const x=CM.x,y=CM.y;
+ const w=wins.filter(v=>v.el.isConnected&&!v.min&&!v.o.dialog&&x>=v.x&&x<=v.x+v.w&&y>=v.y&&y<=v.y+v.el.offsetHeight).sort((a,b)=>b.z-a.z)[0];
+ const m=w&&chipMarcaImg(w);if(!m)return;
+ const t0=performance.now();
+ (function espera(){ // primero cae: reacciona al tocar suelo
+  if(!chipOn||CM.mode==='drag'||performance.now()-t0>4000)return;
+  if(CM.mode!=='rest'||CM.lie){setTimeout(espera,80);return}
+  chipReacciona(m,w);
+ })();
+}
+function chipReacciona(m,w){
+ const s=CM.surf,[a,b]=cmRollRange(s),wx=w.x+w.w/2;
+ chipPlay(m);cAct.w=w.el;CM.busy=true;CM.next=performance.now()+6000;cNextIdle=Math.max(cNextIdle,performance.now()+6000);
+ if(m==='miedo'){ // se encoge, tiembla y se aparta rodando, deprisa
+  setTimeout(()=>{if(!chipOn||CM.mode!=='rest')return;
+   const izq=CM.x<wx;
+   if(s.k==='win')CM.target=izq?s.x0-CR:s.x1+CR; // encima de la ventana: se cae por el borde
+   else CM.target=cmClamp(izq?w.x-CR-24:w.x+w.w+CR+24,a,b);
+   if(Math.abs(CM.target-CM.x)<CR)CM.target=izq?b:a; // la ventana tapa ese lado: al otro extremo
+   CM.vmax=320;
+  },700);
+ }else{ // se acerca rodando a la imagen y da dos saltitos
+  CM.target=cmClamp(wx+(CM.x<wx?-1:1)*CR*.6,a,b);
+  const t1=performance.now();
+  (function llega(){if(!chipOn||CM.mode==='drag')return;
+   if(CM.target!=null&&performance.now()-t1<4000){setTimeout(llega,100);return}
+   if(CM.mode==='rest')cmHop(2)})();
+ }
 }

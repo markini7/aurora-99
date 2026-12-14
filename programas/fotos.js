@@ -9,6 +9,7 @@ function photos(b,w){
  list.innerHTML=albs.map((a,i)=>`<button class="aitem" data-i="${i}">${svg('photo',16)}<span>${a.t}</span></button>`).join('');
  function show(){
   const a=albs[al],f=a.fotos[pg],im=f&&IMGS[f.img];
+  w.foto=im?f:null; // la foto que se ve (Chip reacciona a algunas: chip/reacciones.js)
   list.querySelectorAll('.aitem').forEach((x,i)=>x.classList.toggle('on',i===al));
   foto.classList.remove('real');foto.innerHTML=im?`<img src="${im.src}" alt="${f.t}" draggable="false">`:'';
   pie.textContent=f?f.t:'Este álbum está vacío.';
