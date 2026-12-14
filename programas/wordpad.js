@@ -16,5 +16,5 @@ function wordpad(b,w){
 
 
 // registro: así se abre este programa (openApp('wordpad'))
-APPS.wordpad=()=>makeWin({title:'Documento - WordPad',icon:'wordpad',w:500,h:340,resize:true,minW:300,minH:200,body:wordpad,
+APPS.wordpad=(a={})=>makeWin({title:(a.name||'Documento')+' - WordPad',icon:'wordpad',w:500,h:340,resize:true,minW:300,minH:200,body:(b,w)=>{wordpad(b,w);if(a.text)w.pg.innerText=a.text},
   menu:w=>[{t:'Archivo',items:[['Nuevo',()=>{w.pg.innerHTML='';w.setTitle('Documento - WordPad')}],'-',['Salir',()=>close(w)]]},{t:'Edición',items:[['Seleccionar todo',()=>{w.pg.focus();document.execCommand('selectAll')}]]},{t:'Ayuda',items:[['Acerca de WordPad',()=>msg('Acerca de WordPad','WordPad\nAurora 98')]]}]});

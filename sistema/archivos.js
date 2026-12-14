@@ -1,7 +1,9 @@
 // Aurora 98 · sistema/archivos.js · explorador de archivos (Mi PC, carpetas, Papelera)
 /* ---------- archivos ---------- */
 function openFile(k,v){
+ if(v.aviso)return msg(k,v.aviso,'info'); // archivos que no abre ningún programa (llave.key)
  if(v.app==='paint')return openApp('paint',{name:k,img:v.img,marca:v.marca});
+ if(v.app==='wordpad')return openApp('wordpad',{name:k,text:v.t});
  if(v.app)return openApp(v.app,v.file?{file:v.file}:undefined);
  if(v.t!=null)openApp('notepad',{name:k,text:v.t});
 }

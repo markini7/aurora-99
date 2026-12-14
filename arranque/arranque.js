@@ -66,6 +66,7 @@ async function tryLogin(user,pass){
  let ok=false;
  if(PASS_HASH&&user.trim().toLowerCase()===OWNER){try{ok=(await hashStr(pass.trim().toLowerCase()))===PASS_HASH}catch(_){}}
  if(ok){boot.style.display='none';bootdlg.innerHTML='';return}
+ if(typeof memFallo==='function')memFallo('contraseña');
  bootMsg('Error al iniciar sesión','La contraseña especificada no es correcta.\n\nPista de contraseña: «'+PASS_HINT+'»','error',()=>{const p=$('#lip');if(p){p.value='';if(ptype==='mouse')p.focus()}});
 }
 function bootMsg(title,text,icon,cb){

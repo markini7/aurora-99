@@ -51,4 +51,4 @@ function cardTable(b,w,G){
  });
  const ro=new ResizeObserver(()=>render());ro.observe(felt);w.onclose=()=>ro.disconnect();
 }
-function won(w,G){setTimeout(()=>{snd('chime');if(chipOn){chipPlay('laugh')}msg(w.o.title,'¡Enhorabuena, has ganado!\n¿Quiere jugar otra vez?','info',()=>{G.deal();G.render()})},250)}
+function won(w,G){if(typeof memLogro==='function')memLogro('cartas');setTimeout(()=>{snd('chime');if(chipOn){chipPlay('laugh')}msg(w.o.title,'¡Enhorabuena, has ganado!\n¿Quiere jugar otra vez?','info',()=>{G.deal();G.render()})},250)}

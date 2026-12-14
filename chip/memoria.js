@@ -10,13 +10,23 @@ const MEMORIA={
  tema:false,     // si Chip ya ha sacado el tema de su memoria
  recuperar:false,// si ya se ve el programa Recuperar archivos
  cola:[],        // lo que Chip tiene pendiente de decir: {lineas, luego}
- hablando:false
+ hablando:false,
+ dudas:0,dudaT:-1e9 // dudas ya dichas y cuándo la última
 };
 const MEM_FALLOS=2; // fallos que hacen falta para que saque el tema
 
-// antes de instalar a Chip no cuenta nada (en el arranque «todavía no habla de su memoria»)
-function memFallo(que){if(!chipInstalled)return;MEMORIA.fallos++;memTema('fallo')}
-function memLogro(que){if(!chipInstalled)return;MEMORIA.logros++;memTema('logro')}
+// qué cuenta (ficha E de diseño): fallos = perder al Buscaminas, fallar el Simón, contraseña mal, clave o respuesta
+// mal en la carpeta cifrada; logros = media fecha del dibujo, patrón del Buscaminas, ganar Buscaminas o cartas.
+// Si pasa antes de instalar a Chip (la contraseña), lo dice en cuanto aparece.
+function memFallo(que){MEMORIA.fallos++;memTema('fallo');if(que==='respuesta'||que==='clave')memDuda()}
+function memLogro(que){MEMORIA.logros++;memTema('logro')}
+// las dudas de Chip: solo entre el 2.º y el 3.º fragmento, al fallar en la carpeta cifrada (algo que Sato sabría);
+// una cada vez, como mucho una por minuto, y se acaban
+function memDuda(){
+ const D=MEMORIA_TXT.dudas,t=performance.now();
+ if(MEMORIA.frag.length!==2||MEMORIA.dudas>=D.length||t-MEMORIA.dudaT<60000||MEMORIA.cola.length)return;
+ MEMORIA.dudaT=t;memDecir(D[MEMORIA.dudas++]);
+}
 // lo llama fragment(src); devuelve cuántos fragmentos lleva (0 si ese ya estaba)
 function memFragmento(src){
  if(MEMORIA.frag.includes(src))return 0;

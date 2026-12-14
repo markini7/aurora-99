@@ -17,5 +17,9 @@
 /* diario */
 .dihoja{flex:1;min-height:0;margin:8px 8px 0;background:#fffef4;overflow:auto;padding:12px 14px;font:13px/1.5 "Courier New",Courier,monospace;white-space:pre-wrap}
 .difecha{font-weight:bold;margin-bottom:8px;border-bottom:1px solid #c8c0a0;padding-bottom:4px}
-.dibot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px}
-.diest{min-height:16px}
+.dibot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 22px 6px 8px}
+/* respuesta incorrecta: la ventana se sacude */
+.win.cfsacude{animation:cfsac .36s}
+@keyframes cfsac{0%,100%{translate:0}20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
+.cfdentro{margin:0}
+.dibot .btn{min-width:44px}

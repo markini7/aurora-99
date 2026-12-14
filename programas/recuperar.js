@@ -24,7 +24,7 @@ function recuperar(b,w){
  function pinta(){
   const fs=RECUPERABLES.slice(0,REC.hallados);
   list.innerHTML=fs.map(f=>{const hecho=REC.hecho[f.n];
-   return `<button class="rcf ${hecho?'hecho':f.estado}" data-n="${f.n}">${svg(f.k||'note',16)}<span>${f.n}</span><span>${f.dir||'C:\\'}</span><span>${f.tam}</span><span>${f.fecha}</span><span>${hecho?'Recuperado':ESTADO[f.estado]}</span></button>`}).join('');
+   return `<button class="rcf ${hecho?'hecho':f.estado}" data-n="${f.n}">${svg(ICON[f.k]?f.k:'note',16)}<span>${f.n}</span><span>${f.dir||'C:\\'}</span><span>${f.tam}</span><span>${f.fecha}</span><span>${hecho?'Recuperado':ESTADO[f.estado]}</span></button>`}).join('');
   cuenta();
  }
  function cuenta(){

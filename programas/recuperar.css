@@ -15,4 +15,4 @@
 .rcf.on{background:#000080}.rcf.on span{color:#fff!important}
 .rcbot{display:flex;align-items:center;gap:6px;padding:8px 10px}
 .rcbot .status{flex:1;margin:0}
-@media (pointer:coarse){.rcf{padding:7px 4px}}
+@media (pointer:coarse){.rcf{padding:11px 4px}.rclist{height:150px}}

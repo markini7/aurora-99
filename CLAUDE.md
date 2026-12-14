@@ -8,6 +8,8 @@ videojuegos** formado por Claude. Aurora 98 no se toca desde aquí: es el origin
 - **Marcos es el jefe** y el final de la cadena. Decide los grandes aspectos y puede anular cualquier decisión.
 - **La sesión principal es Producción** (dirección del estudio). Habla con Marcos, planifica, reparte el trabajo,
   junta a los departamentos, revisa y cierra cada jornada. Es la única que habla con Marcos.
+- **Dirección creativa** (`socratico`): por encima de diseño y narrativa. No aprueba: pregunta. Toda ficha nueva
+  pasa por ella una vez antes de construirse, y diseño contesta por escrito en la ficha.
 - **Los departamentos** son agentes de `.claude/agents/`: diseño, narrativa, arte, programación, audio, pruebas (QA)
   y marketing (que lleva también negocio). Producción los lanza con la herramienta Agent y les pasa los mensajes de
   los demás. Sus cuadernos están en `estudio/departamentos/`.
@@ -29,6 +31,11 @@ Marcos no quiere aprobar cada cosa, pero tampoco que se llegue al final sin cons
   fecha lleva al calendario; un archivo raro se abre). Las pistas son para lo que de verdad atasca.
 - **Ir lento.** Una jornada de dos horas tiene que mover el juego de verdad: varias piezas a la vez, no una.
 - **Chapuzas.** Lo que se enseña funciona en ordenador y en móvil, y está probado.
+
+- **Regalar la solución.** Ni Chip ni el juego dan la respuesta: Chip participa, pero el jugador tiene que pensar.
+
+**Gastar poco.** Encargos e informes cortos; seguir con el mismo agente (SendMessage) en vez de abrir otro; QA revisa
+todo junto una vez por jornada; no lanzar agentes para lo que Producción resuelve en un minuto.
 
 Antes de dar por buena una propuesta de cualquier departamento, Producción se pregunta: «¿Esto lo pediría un
 jugador? ¿Marcos lo vería una gilipollez?». Si la respuesta es sí, se descarta sin construirla.

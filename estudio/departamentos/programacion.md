@@ -38,6 +38,14 @@ Jornada 1, segunda parte (programador A, sin commit): memoria de Chip.
   Acceso: `RECUPERAR_ACCESO` {a, t, i, menu} en datos (lo pone Producción).
 - Fallos enganchados: mina que explota (buscaminas.js), Simón fallado (simon.js).
 
+
+Jornada 1, segunda parte (programador B, sin commit): **Recuperar archivos** (`programas/recuperar.js`/`.css`, id
+`recuperar`), según la ficha A de Diseño. Búsqueda de 6 s por sectores (98.304) con filas que salen mientras busca,
+Detener, resultados recordados en `REC`; selección múltiple (Ctrl/Mayús; en táctil cada toque marca), 1 s por archivo,
+«Recuperado» en cursiva, sobrescrito no se recupera, dañado avisa. Lo recuperado va a `FS` Mis documentos y se abre
+(uno) o se abre Mis documentos (varios). Llama a `chipEvent('pieza')` cuando aparece la pieza (sin reacción todavía).
+También: `openFile` admite `aviso` y textos de WordPad; `APPS.wordpad` acepta `{name,text}`.
+
 ## Lo que he aprendido
 
 - Un icono nuevo en el escritorio no hay que engancharlo: `bindIcons` escucha en todo `desk`. En el menú Inicio
@@ -53,6 +61,8 @@ Jornada 1, segunda parte (programador A, sin commit): memoria de Chip.
 
 - En el móvil, un toque que empieza a pocos px del borde de arriba del lienzo no llega al lienzo (el navegador lo
   desvía a lo de alrededor). Puede pasarle a un jugador que empiece a rayar justo en el borde.
+
+- Para probar un programa sin tocar index.html: copia en el temporal con `<base href="file:///ruta/del/repo/">` y el archivo añadido a las listas.
 
 ## Ideas para más adelante
 

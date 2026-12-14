@@ -107,7 +107,9 @@ w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';
   };
   const up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up);
    // media fecha a la vista: Chip mira de reojo al reloj (una vez por archivo; si está ocupado, al siguiente trazo)
-   if(mk&&!w.relojVisto&&typeof chipEvent==='function'&&visto()&&chipEvent('fecha',w))w.relojVisto=true};
+   // y la primera vez que se ve, cuenta como logro para la memoria de Chip
+   if(mk&&!(w.relojVisto&&w.memVisto)&&visto()){if(!w.memVisto&&typeof memLogro==='function'){w.memVisto=true;memLogro('fecha')}
+    if(!w.relojVisto&&typeof chipEvent==='function'&&chipEvent('fecha',w))w.relojVisto=true}};
   cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  });
  $('.tools',b).addEventListener('click',e=>{const t=e.target.closest('.tool');if(!t||t.style.display==='none')return;tool=t.dataset.t;b.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===t))});

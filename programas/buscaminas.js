@@ -29,7 +29,7 @@ function mines(b,w){
   if(st[i]!==0)return;
   if(mine[i]){over=true;boom=i;clearInterval(tm);setFace('dead');if(typeof chipEvent==='function')chipEvent('boom');if(typeof memFallo==='function')memFallo('minas');return}
   const s=[i];while(s.length){const j=s.pop();if(st[j]!==0)continue;st[j]=1;if(!cnt(j))nb(j).forEach(k=>{if(st[k]===0&&!mine[k])s.push(k)})}
-  if(st.filter(x=>x===1).length===R*C-M){over=won=true;clearInterval(tm);setFace('win');mine.forEach((m,k)=>{if(m&&st[k]!==2){st[k]=2;flags++}});if(esp&&!HS.done)w.winHide=true}
+  if(st.filter(x=>x===1).length===R*C-M){over=won=true;clearInterval(tm);setFace('win');mine.forEach((m,k)=>{if(m&&st[k]!==2){st[k]=2;flags++}});if(esp&&!HS.done)w.winHide=true;if(!esp&&typeof memLogro==='function')memLogro('buscaminas')}
  }
  function draw(){
   lm.textContent=pad(M-flags);lt.textContent=pad(t);
@@ -49,7 +49,7 @@ function mines(b,w){
  const patOk=()=>flags===M&&MINAS_PATRON.every(([r,c])=>st[r*C+c]===2);
  function checkPattern(){
   if(esp||started||HS.done||HS.on||!patOk())return;
-  esp=true;over=true;setFace('chip');snd('chime');
+  esp=true;over=true;setFace('chip');snd('chime');if(typeof memLogro==='function')memLogro('patron');
   setTimeout(()=>{if(!wins.includes(w))return;ms.classList.add('esp');over=false;reset()},900);
  }
  g.addEventListener('pointerdown',e=>{if(!over&&e.target.closest('.cell'))setFace('oh')});

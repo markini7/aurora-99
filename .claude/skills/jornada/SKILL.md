@@ -27,7 +27,9 @@ La meta de cada jornada es **mover el juego de verdad**: en dos horas, varias pi
    no depende de ellos (por ejemplo, programación hace la base de un programa y deja el contenido en `datos/`).
 3. **Filtro de Producción:** cada propuesta pasa la pregunta de `CLAUDE.md` («¿lo pediría un jugador? ¿Marcos lo
    vería una gilipollez?»). Las pistas para cosas obvias se descartan sin construirlas.
-4. Si dos departamentos no están de acuerdo, decides tú en el momento y lo apuntas en `DECISIONES.md`.
+4. **Dirección creativa:** cada ficha nueva de diseño pasa una vez por `socratico` antes de construirse. Diseño
+   contesta sus preguntas en la ficha; si algo sigue sin resolver, decides tú.
+5. Si dos departamentos no están de acuerdo, decides tú en el momento y lo apuntas en `DECISIONES.md`.
 
 Apunta el plan en el tablero.
 
