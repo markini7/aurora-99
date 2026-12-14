@@ -46,7 +46,17 @@ Detener, resultados recordados en `REC`; selección múltiple (Ctrl/Mayús; en t
 (uno) o se abre Mis documentos (varios). Llama a `chipEvent('pieza')` cuando aparece la pieza (sin reacción todavía).
 También: `openFile` admite `aviso` y textos de WordPad; `APPS.wordpad` acepta `{name,text}`.
 
+Jornada 1, segunda parte (programador C, sin commit): carpeta cifrada y diario.
+- `programas/cifrada.js` y `.css` (APPS cifrada, diario, desinstalador). Sigue la ficha D de diseño (desinstalador
+  dentro de la carpeta, no en Mis documentos). Clave = archivo de Mis documentos con `pieza:1` (lo copia recuperar.js).
+- `datos/cifrada.js`: `PREGUNTA.huellas` (SHA-256 normalizado) en vez de `respuestas`; bloque `CIFRADA` con los textos.
+
 ## Lo que he aprendido
+
+- En táctil, dos toques seguidos dan click, click y dblclick: un diálogo con los dos oyentes llama dos veces a
+  `close`, y `close` de una ventana ya cerrada hace `splice(-1)` y quita la última de `wins`. Pasa en `wavPicker`.
+- Arrastrar iconos con el dedo necesita `touch-action:none`; lo pongo solo mientras hace falta (clase en #screen).
+
 
 - Un icono nuevo en el escritorio no hay que engancharlo: `bindIcons` escucha en todo `desk`. En el menú Inicio
   basta un `li` con `data-a` = `ACT.push(item)-1`.
