@@ -28,8 +28,8 @@ cst.addEventListener('pointerdown',e=>{
   if(Math.hypot(ivx,ivy)>260){const d=Math.abs(ivx)>Math.abs(ivy)?(ivx>0?1:2):(ivy>0?3:4);if(CM.shDir&&d!==CM.shDir&&((d<3)===(CM.shDir<3)))CM.shk+=1;CM.shDir=d}
   CM.x=cmClamp(nx+ox,CR,W-CR);CM.y=cmClamp(ny+oy,CR,cmGround())},
  ()=>{CM.hold=false;if(moved){cmRelease();chipSoltado();return}
+  if(typeof memPasar==='function'&&memPasar()){CM.pet=false;return} // cuenta su memoria: pasa al globo siguiente
   if(CM.pet){CM.pet=false;return}
-  if(typeof memPasar==='function'&&memPasar())return; // cuenta su memoria: pasa al globo siguiente
   if(CM.mode==='peek'){chipPlay('surprised');cmDuck()}
   else if(cAct&&cAct.name==='sleep')chipPlay('wake');
   else if(CM.flip){CM.flip=false;CM.angRest=0;CM.sqv-=3.5;cmS('pop');CM.busy=true}
@@ -52,7 +52,8 @@ function cmFlee(){
 function cmFace(St,t){
  // acariciar: ratón quieto encima (solo con ratón)
  const sr=scr.getBoundingClientRect(),bx=sr.left+CM.x*S,by=sr.top+CM.y*S,over=Math.hypot(cpx-bx,cpy-by)<CR*S*.85;
- const can=CM.mode==='rest'&&Math.abs(CM.vx)<5&&!CM.flip&&!CM.lie&&!(cAct&&['sleep','angry','talk','dizzy','appear'].includes(cAct.name));
+ const can=CM.mode==='rest'&&Math.abs(CM.vx)<5&&!CM.flip&&!CM.lie&&!(cAct&&['sleep','angry','talk','dizzy','appear'].includes(cAct.name))
+  &&!(typeof MEMORIA!=='undefined'&&MEMORIA.hablando); // mientras cuenta su memoria no hay caricia: el clic pasa el globo
  const want=can&&cMouse&&over&&t-cMouseT>700; // en el móvil no hay caricia: dedo apoyado = cogerlo
  if(want&&!CM.pet){CM.pet=true;CM.petT=t;CM.purrT=t+250;cSpark('♥',58,22,8);if(CM.target!=null)CM.target=null}
  else if(!want&&CM.pet&&!CM.hold)CM.pet=false;

@@ -40,7 +40,7 @@ Jornada 1, segunda parte (programador A, sin commit): memoria de Chip.
 - Enganchado (ficha E de diseño): fallos = mina (buscaminas.js), Simón (simon.js), contraseña (arranque.js);
   logros = patrón y victoria normal del Buscaminas, `won()` de cartas.js, media fecha del dibujo (dibujo.js).
 - Mejora: `memPasar()` (toque en Chip mientras cuenta su memoria pasa al globo siguiente; enganchado en
-  reacciones.js antes de `cmTap`). `fragment` hace cola (`FRAG`): el 2.º aviso espera a que se cierre el 1.º.
+  reacciones.js antes de la caricia; mientras cuenta, `cmFace` no deja empezar caricias). `fragment` hace cola (`FRAG`): el 2.º aviso espera a que se cierre el 1.º.
   Falta: la carpeta cifrada (programador C) tiene que llamar `memFallo('clave')` y `memFallo('respuesta')`.
 
 
