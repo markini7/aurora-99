@@ -41,7 +41,7 @@ function chipLoop(t){
  cmFace(St,t);
  cmThink(t,idle);
  if(cAct&&cAct.name==='sleep'&&t>CM.snoreT){CM.snoreT=t+3800;cmS('snore')}
- if(!cAct&&idle>4000&&t>cNextIdle&&!cbal.classList.contains('show')&&!(idle>40000&&(CM.busy||CM.mode!=='rest'||(CM.surf&&CM.surf.k!=='bar')))){
+ if(!cAct&&idle>4000&&t>cNextIdle&&!cbal.classList.contains('show')&&!(typeof MEMORIA!=='undefined'&&MEMORIA.hablando)&&!(idle>40000&&(CM.busy||CM.mode!=='rest'||(CM.surf&&CM.surf.k!=='bar')))){
   const n=idle>40000?'yawn':chipIdlePick();
   if(n==='talk')chipSay(azar(FRASES.charla));else chipPlay(n,true);
   CA.yawn.end=n==='yawn'?()=>{if(performance.now()-cLast>40000)chipPlay('sleep')}:null;
