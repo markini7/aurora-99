@@ -5,28 +5,28 @@
 Jornada 1 (14/12/2026): ficha del acertijo de la Papelera (rama del Dibujo). Borrador abajo, pendiente de
 narrativa (nombre del archivo, por qué lo borró Sato) y arte (letra de la fecha).
 
-### Ficha · «recordatorio.bmp» (borrador 1)
+### Ficha · «no olvidar.bmp» (versión 2, según DECISIONES.md; construido en jornada 1)
 
-- **Qué ve:** en la Papelera, un único archivo `recordatorio.bmp` (nombre provisional). Abierto en el Dibujo: lienzo
-  blanco normal. El Relleno aparece desactivado (gris) solo con este archivo.
-- **Cómo sabe que hay algo (sin decirlo):** 1) es lo único de la Papelera: alguien lo borró y tú lo rescatas;
-  2) se llama «recordatorio» pero está vacío; 3) Chip, que siempre pinta su garabato al abrir el Dibujo, aquí no lo
-  hace: acerca el pincel, se queda mirando el lienzo y se aparta. Quien ya le vio pintar nota el cambio.
-- **Qué hace:** rayajos con lápiz, pincel, línea o rectángulo. Hay una máscara invisible con la fecha: los píxeles
-  de la máscara nunca se pintan. Al rayar por encima aparece la fecha en blanco sobre la tinta (lápiz sobre papel
-  marcado). La goma pinta blanco, así que no revela nada (correcto). Ningún color da pistas: con blanco no se ve nada.
-- **Cómo sabe que va bien:** al primer trazo que cruza la máscara aparece un hueco con forma; se ve enseguida que
-  no es un fallo del pincel.
-- **Formato:** `21/4/98` grande y centrado, trazo de unos 6-8 px de grosor (el pincel es de 4: que se revele rápido
-  con pincel y lento con lápiz). Día mayor que 12: no hay confusión día/mes para el público inglés. Mantener esa regla
-  si cambia la fecha.
-- **Resolución:** se lee la fecha. Cuando está casi toda destapada, Chip mira hacia el reloj de la barra (sin hablar).
-  Esa es la única pista hacia el calendario.
-- **Pistas escalonadas:** nombre del archivo → Chip no pinta → (tras X min con el archivo abierto sin rayar) Chip
-  da un toquecito al lienzo con el pincel y no sale pintura → mirada al reloj al revelar.
-- **Al resolver:** nada en el Dibujo (no es un logro; el logro es el Simón). Si cierra y reabre, vuelve en blanco.
-- **Si ya conoce la fecha:** el Simón arranca igual al elegir el día; no se bloquea nada. Si ya ganó el Simón, el
-  archivo sigue revelando la fecha pero Chip no mira al reloj.
+- **Qué ve:** en la Papelera, solo `no olvidar.bmp` (nombre de narrativa). Abierto en el Dibujo: lienzo en blanco.
+  Con este archivo no aparece el Relleno; la goma y «Borrar imagen» pintan blanco.
+- **Cómo sabe que hay algo (sin decirlo):** está borrado, dice «no olvidar» y está vacío. Chip, que otras veces pinta
+  su garabato, acerca el pincel, se queda dudando y se aparta sin pintar. **Debe dudar encima de la fecha** (arriba a
+  la izquierda), no en el centro: así el gesto también señala dónde rayar.
+- **Qué hace:** rayajos con lápiz, pincel, línea o rectángulo. La máscara (fecha más relleno débil: círculo, flecha,
+  espiral) no recibe tinta y queda en blanco.
+- **Formato:** `21/4/98` a mano, algo torcida, arriba a la izquierda, a un 38 % del ancho. No va centrada porque en el
+  centro se vería el truco. El día es mayor que 12 (así no hay confusión con el formato inglés).
+- **Al destaparse más de la mitad:** Chip mira de reojo al reloj de la barra, despacio y sin hablar (instinto, no
+  recuerdo). Una vez por archivo abierto; si está ocupado, al siguiente trazo. Umbral del 50 %: bien (destapar rápido
+  es jugar bien).
+- **Si ya conoce la fecha:** el Simón arranca igual. Si lo ganó, se destapa igual pero Chip no mira al reloj.
+  Al reabrir, vuelve en blanco.
+- **Toquecito (otra jornada):** si el archivo lleva 90 s abierto y en primer plano sin un solo trazo, y Chip está
+  libre, va a la fecha y hace **un trazo corto (unos 25 px) que cruza un palo de la fecha**: sale tinta con un hueco.
+  Se aparta sin hablar. Una vez por archivo abierto y como mucho dos por partida. Al primer trazo del jugador se
+  cancela.
+- **Gesto perdido:** si Chip está ocupado al abrir, no hace el gesto. No es grave (es una pista de tres). Otra
+  jornada: reintentarlo una vez cuando quede libre, si el archivo sigue abierto.
 
 ## Lo que he aprendido
 
