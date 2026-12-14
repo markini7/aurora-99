@@ -2,6 +2,8 @@
 
 ## En qué estoy
 
+Jornada 1, segunda parte: fichas A–E de la primera mitad (abajo), listas para construir.
+
 Jornada 1, segunda tanda: fichas de señal del Simón (construir ya), pista fecha→calendario y rumbo al entrar (abajo).
 
 Jornada 1 (14/12/2026): ficha del acertijo de la Papelera (rama del Dibujo). Borrador abajo, pendiente de
@@ -85,14 +87,96 @@ Principio: el escritorio debe tener **una sola cosa fuera de sitio** y Chip debe
 - **Archivos:** `sistema/base.js` (icono Papelera llena), `sistema/escritorio.js`, `chip/comportamiento.js`
   (`cmThink`: objetivo de curiosidad), `datos/correo.js`.
 
+## Primera mitad (jornada 1, segunda parte · fichas para construir)
+
+Principio: el jugador es adulto. Ninguna ventana explica qué hacer con lo que ya se entiende solo.
+
+### Ficha A · Recuperar archivos (programas/recuperar.js · datos/recuperar.js)
+
+- **Cuándo aparece:** con el 1.er fragmento. Icono «Recuperar archivos» en el escritorio y en Inicio > Programas >
+  Accesorios > Herramientas del sistema (junto a Comprobar disco). Chip lo recuerda, no lo explica.
+- **Qué ve:** utilidad de 1999 (estilo Norton UnErase). Arriba: unidad `C:` (lista con solo C:) y botón
+  **Buscar**. Debajo, una tabla: Nombre · Carpeta original · Tamaño · Fecha de borrado · Estado. Abajo: botón
+  **Recuperar** (gris hasta elegir fila) y barra de estado.
+- **Búsqueda:** 6 s. Barra de progreso por sectores («Leyendo sector 41.230 de 98.304...»), con ruido de disco
+  (`snd`). Las filas aparecen **mientras busca**, no al final (a 1,5 s, 2,5 s, 3,5 s, 4,5 s, 5,5 s). Se puede
+  cancelar. Si se vuelve a abrir, recuerda el resultado (no obliga a buscar otra vez).
+- **Archivos (5):**
+  | Nombre | Carpeta | Estado | Al recuperar | Abre con |
+  |---|---|---|---|---|
+  | `llave.key` | C:\Mis documentos | Bueno | Mis documentos | nada: «Archivo de clave de Cifrado Aurora. Úselo desde la carpeta cifrada.» |
+  | `lista compra.txt` | C:\Mis documentos | Bueno | Mis documentos | Bloc de notas (relleno; incluye «arena del gato», sin nombre) |
+  | `escaneo2.bmp` | C:\Mis documentos | Dañado | Mis documentos | Dibujo: mitad de arriba bien, abajo ruido gris (se ve un gato sobre un monitor, cortado) |
+  | `carta banco.doc` | C:\Mis documentos | Dañado | Mis documentos | WordPad: texto con huecos `▒▒▒`; relleno con sabor (narrativa) |
+  | `~WRL0412.tmp` | C:\Windows\Temp | Sobrescrito | no se puede | — («El espacio que ocupaba ya está en uso.») |
+- **Recuperar:** se elige una o varias filas → 1 s de barra por archivo → Estado pasa a «Recuperado» (cursiva) y el
+  archivo aparece en Mis documentos. Los dañados se recuperan igual, con aviso: «El archivo se ha recuperado con
+  errores.» Ya recuperado, la fila no se puede recuperar otra vez.
+- **Cómo sabe que va bien:** las filas aparecen solas y `llave.key` pide a gritos la carpeta del candado.
+- **Pistas:** ninguna. Chip, al aparecer `llave.key`, mira de reojo la carpeta cifrada (sin hablar).
+
+### Ficha B · La pieza: `llave.key`
+
+- Icono de llave (arte). Es una clave a medias: la carpeta pide «Archivo de clave» **y** «Respuesta».
+- **Uso (las dos formas):** arrastrar el archivo desde Mis documentos (o desde la ventana de Recuperar) a la
+  casilla «Archivo de clave» de la carpeta cifrada, **o** pulsar **Examinar...**, que abre una lista de
+  Mis documentos. Cualquier otro archivo: «Este archivo no es una clave válida.» (cuenta como fallo).
+- Con la clave puesta, la casilla muestra el icono y el nombre; queda puesta aunque se cierre la ventana.
+
+### Ficha C · Pregunta secreta
+
+- **Mecanismo:** campo de texto libre. Se compara sin mayúsculas, sin tildes, sin espacios ni signos. Intentos
+  ilimitados; cada fallo: «Respuesta incorrecta.» + sacudida de la ventana (cuenta como fallo de MEMORIA). Las dos
+  cosas se comprueban a la vez al pulsar **Abrir**; si falta la clave: «Falta el archivo de clave.»
+- **Pregunta (visible desde el minuto 1):** «¿Quién vigila mi ordenador?» (texto final de narrativa).
+- **Respuesta: un nombre propio de una palabra: el gato de Sato** (nombre de narrativa; propongo `Kernel`).
+- **Cómo se razona (tres piezas):**
+  1. **Álbum de fotos**, álbum nuevo «Casa» (4 fotos, pie = solo nombre y año): el gato A dormido **encima de un
+     monitor CRT** («Kernel, 1996»); el gato B en un sofá («Mochi, 1998»); el jardín; la mesa de trabajo vacía.
+     Sin más datos hay dos gatos: adivinar sería tirar una moneda.
+  2. **Chip tras el 2.º fragmento** (cree que eres Sato): recuerda que «antes de mí» alguien se tumbaba encima
+     de él, en el monitor, porque estaba calentito, «y te miraba trabajar». No dice el nombre (no se acuerda).
+  3. `escaneo2.bmp` (recuperado, dañado) confirma el gato sobre el monitor para quien no haya mirado el Álbum.
+  «Claro, era eso»: el que vigila es el que duerme sobre el monitor, no el del sofá.
+- **Narrativa:** la pregunta, la frase de Chip, los pies de foto y el nombre. El nombre del gato no debe salir
+  escrito en ningún .txt ni correo (si no, se responde sin pensar). **Arte:** 4 fotos del álbum «Casa».
+
+### Ficha D · Carpeta cifrada y diario (programas/cifrada.js)
+
+- **Antes:** icono en el escritorio con candado desde el principio («Privado»). Al abrirla: ventana pequeña
+  «Cifrado Aurora»: casilla de clave + Examinar..., la pregunta, campo de respuesta, botón **Abrir**.
+- **Al acertar las dos:** sonido de cerrojo, el candado del icono se abre (se queda así), y la ventana pasa a ser
+  una carpeta normal con dos archivos: `Diario` (icono de libreta) y `desinstalar.exe`.
+- **Diario:** visor propio tipo agenda: una entrada por página, fecha arriba, flechas ◄ ►, «Página 3 de 8».
+  8 entradas de 1996 a la víspera del apagado (12/11/1999; `STOP_DATE` es el 13). Las tres últimas hablan de
+  Chip (narrativa). Se puede leer en cualquier orden con las flechas.
+- **3.er fragmento:** al llegar a la última página por primera vez, a los 2 s (lo justo para leerla empezada),
+  sale el fragmento con `fragment(src)` desde el diario. Luego, memoria total (segunda mitad).
+- **Desinstalador:** se queda en la carpeta (ya abierta para siempre). Si se abre ahora: «No se puede
+  desinstalar chip.exe mientras está en uso.» Nada más: el jugador lo recordará solo.
+
+### Ficha E · Memoria de Chip: fallos y logros de hoy
+
+- **Fallo (+1 cada uno):** perder una partida de Buscaminas (normal o especial); fallar en el Simón; contraseña mal
+  al iniciar sesión (con `?arranque`); clave no válida o respuesta incorrecta en la carpeta cifrada. Abrir la
+  carpeta cerrada sin hacer nada **no** cuenta.
+- **Logro (uno basta):** destapar más de la mitad de la fecha en `no olvidar.bmp`; empezar la partida especial del
+  Buscaminas (poner el patrón); ganar una partida normal de Buscaminas, Solitario o Carta Blanca.
+- El aviso salta con lo primero de: 2 fallos, 1 logro o 1 fragmento (como dice el plan). Una sola vez.
+
 ## Lo que he aprendido
 
 - Una fecha con día > 12 evita la ambigüedad DD/MM frente a MM/DD (público inglés).
 - El comportamiento habitual de Chip es la mejor pista: romper su rutina avisa sin palabras.
 - Toda pista que cambia el estado de un programa necesita una señal inmediata (< 150 ms) y otra que dure mientras
   dure el cambio; si no, el jugador cree que no ha pasado nada (lección del Simón).
+- Una pregunta secreta con una sola fuente de pistas se adivina; con dos candidatos visibles y un dato de Chip que
+  decide entre ellos, se razona.
 - Las pistas suben por peldaños de tiempo y se cancelan al acertar: el jugador rápido no ve ninguna.
 
 ## Ideas para más adelante
+
+- Recuperar al estilo DOS UNDELETE («?LAVE.KEY: escriba la primera letra»): detalle de época, sin dificultad real.
+
 
 - Defensa final «Dibujo retorcido»: el lienzo esconde algo pero la máscara se mueve o Chip pinta encima para taparlo.

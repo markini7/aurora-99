@@ -1,0 +1,21 @@
+/* Aurora 98 · programas/cifrada.css · carpeta cifrada y visor del diario */
+.cftop{display:flex;gap:10px;align-items:center;padding:10px 10px 6px}
+.cftop svg{flex:none}
+.cfgr{margin:8px 8px 4px}
+.cfrow{display:flex;gap:6px;align-items:center}
+.cfdrop{flex:1;height:30px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 6px;overflow:hidden;white-space:nowrap}
+.cfvacio{color:#808080}
+.cfdrop.sobre{outline:1px dotted #000;outline-offset:-4px;background:#e8e8ff}
+.cfq{margin-bottom:5px}
+.cfin{width:100%;box-sizing:border-box;height:24px;padding:2px 5px;border:0;background:#fff;outline:none}
+/* icono que se arrastra hasta la carpeta */
+.cffant{position:absolute;z-index:99999;width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;pointer-events:none;font-size:11px;text-align:center}
+#screen.cifpide .xview .ic{touch-action:none}
+/* descifrando */
+.cfdes{padding:40px 20px}
+.cfdt{margin-bottom:8px}
+/* diario */
+.dihoja{flex:1;min-height:0;margin:8px 8px 0;background:#fffef4;overflow:auto;padding:12px 14px;font:13px/1.5 "Courier New",Courier,monospace;white-space:pre-wrap}
+.difecha{font-weight:bold;margin-bottom:8px;border-bottom:1px solid #c8c0a0;padding-bottom:4px}
+.dibot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px}
+.diest{min-height:16px}

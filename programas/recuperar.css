@@ -12,7 +12,7 @@
 .rcf{width:100%;border:0;background:none;padding:3px 4px;text-align:left;grid-template-columns:16px 1fr 64px 76px 58px}
 .rcf span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rcf.mal span:last-child{color:#a00000}
-.rcf.on span{background:#000080;color:#fff}
+.rcf.on{background:#000080}.rcf.on span,.rcf.on.mal span:last-child{color:#fff}
 .rcbot{display:flex;align-items:center;gap:6px;padding:8px 10px}
 .rcbot .status{flex:1;margin:0}
 .rclist .empty{padding:8px;color:#555}

@@ -63,4 +63,4 @@ function recuperar(b,w){
 
 
 // registro: así se abre este programa (openApp('recuperar'))
-APPS.recuperar=()=>makeWin({title:'Recuperar archivos',icon:ICON.recuperar?'recuperar':'scan',w:500,h:TACTIL?330:360,body:recuperar});SINGLE.recuperar=1;
+APPS.recuperar=()=>makeWin({title:'Recuperar archivos',icon:ICON.recuperar?'recuperar':'scan',w:500,body:recuperar});SINGLE.recuperar=1;
