@@ -16,3 +16,7 @@ Formato: `- [fecha] Decisión. Quién: ... Por qué: ...`
 - [2026-12-14] Con ese archivo Chip acerca el pincel, mira el lienzo y se aparta sin pintar; al aparecer la fecha mira
   el reloj de la barra. Sin bote de relleno; la goma y «Borrar imagen» pintan blanco. Quién: Producción, a propuesta
   de diseño. Por qué: mantiene lo decidido por Marcos (Chip no pinta) y lo convierte en la pista principal.
+- [2026-12-14] El archivo de la Papelera se llama `no olvidar.bmp` (en inglés, `dont forget.bmp`). Con él, el bote
+  de Relleno no aparece. La mirada de Chip al reloj es sutil, como un instinto. Quién: Producción, a propuesta de
+  narrativa. Por qué: el nombre da curiosidad y enlaza con la memoria sin delatar el truco; una mirada marcada
+  contradiría que Chip aún no habla de su memoria.
