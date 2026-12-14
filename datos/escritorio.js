@@ -23,3 +23,4 @@ const START=[
  '-',
  {t:'Apagar el sistema...',i:'power',a:'shut'}
 ];
+const RECUPERAR_ACCESO={a:'recuperar',t:'Recuperar archivos',i:'recuperar',menu:'Herramientas del sistema'};

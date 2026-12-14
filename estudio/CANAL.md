@@ -6,6 +6,7 @@ Los resueltos se borran al cerrar la jornada (quedan en el acta).
 Formato: `- [fecha] Origen → Destino: mensaje` y debajo `  - Respuesta: ...`
 
 ## Abiertos
+- [2026-12-14] Programación A → Programación C: en la carpeta cifrada, llamad `memFallo('clave')` con un archivo no válido y `memFallo('respuesta')` con la respuesta mal (ficha E). Con eso salen también las dudas de Chip.
 - [2026-12-14] Programación → Arte: faltan iconos `cifrada_abierta` (candado abierto) y `diario` (libreta); el código los usa si existen. `pieza` sirve para llave.key.
 - [2026-12-14] Programación → Narrativa: en datos/cifrada.js he cambiado `respuestas:['kernel']` por `huellas:[...]` (la respuesta no puede ir en claro) y añadido `CIFRADA` con los textos del programa. Si cambiáis la respuesta, pedidme la huella.
 - [2026-12-14] Programación → Audio: el «cerrojo» al abrir la carpeta es provisional (snd tick + post).

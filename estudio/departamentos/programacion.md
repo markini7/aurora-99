@@ -30,13 +30,16 @@ Tercera tanda (sin commit):
 
 Jornada 1, segunda parte (programador A, sin commit): memoria de Chip.
 - `chip/memoria.js` (nuevo): `MEMORIA` (frag, fallos, logros, tema, recuperar, cola). `memFallo(que)`, `memLogro(que)`
-  (no cuentan antes de instalar a Chip), `memFragmento(src)` (lo llama `fragment`; ignora repetidos).
+  `memFragmento(src)` (lo llama `fragment`; ignora repetidos). `memDuda()`: entre 2.º y 3.º fragmento, con
+  `memFallo('respuesta'|'clave')`, una por minuto. Mientras Chip cuenta su memoria no hace charla ni gestos sueltos.
   Umbral `MEM_FALLOS=2`. Cola `memDecir(lineas,luego)`: Chip dice las líneas cuando está libre; si no está instalado,
   `luego` se hace enseguida y las frases esperan. 1.er fragmento → `mostrarRecuperar()` (icono al escritorio y
   li al final de «Herramientas del sistema», con `ACT.push`); 3.º → `memoriaTotal()` si existe.
 - Textos: `MEMORIA_TXT` {temaFallos, temaLogro, temaFragmento, ordenador, sato, total} (listas de frases).
   Acceso: `RECUPERAR_ACCESO` {a, t, i, menu} en datos (lo pone Producción).
-- Fallos enganchados: mina que explota (buscaminas.js), Simón fallado (simon.js).
+- Enganchado (ficha E de diseño): fallos = mina (buscaminas.js), Simón (simon.js), contraseña (arranque.js);
+  logros = patrón y victoria normal del Buscaminas, `won()` de cartas.js, media fecha del dibujo (dibujo.js).
+  Falta: la carpeta cifrada (programador C) tiene que llamar `memFallo('clave')` y `memFallo('respuesta')`.
 
 
 Jornada 1, segunda parte (programador B, sin commit): **Recuperar archivos** (`programas/recuperar.js`/`.css`, id
