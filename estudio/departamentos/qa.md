@@ -8,6 +8,9 @@
   del menú Inicio, Dibujo con garabato de Chip, rama del Buscaminas completa (patrón, partida azul, las 10 minas
   escondidas), Simón dice (fallo y victoria; ganado no vuelve a arrancar), apagar y encender, aviso de girar el móvil.
   Sin errores de JavaScript en consola. Fallos apuntados en el tablero con prefijo «Fallo QA».
+- 2026-12-14 (segunda pasada): revisión de la pieza «no olvidar.bmp» (Papelera → fecha escondida → Simón). Recorrido
+  completo bien en los dos dispositivos, sin errores de consola. Comparado con la versión anterior (worktree en el
+  temporal): el «Chip no pinta 1 de 4» es el azar del 45 % a partir de la segunda vez que se abre el Dibujo; ya pasaba.
 - Pendiente de volver a probar cuando se arreglen: submenú Accesorios en el móvil, casillas del calendario en táctil.
 
 ## Lo que he aprendido
@@ -23,6 +26,12 @@
 - La mina escondida tras Chip solo se ve si Chip se mueve (diseño, no fallo). Al pulsar minas justo después de mover
   la ventana, una vez el toque no contó (no se repitió en otra pasada): vigilar.
 - Los submenús del menú Inicio solo caben en el móvil si son cortos: cada menú nuevo hay que probarlo a 390 de alto.
+
+- Para comparar con la versión anterior: `git worktree add <temporal>/qa-antes <commit>` y servirla en otro puerto.
+  Ojo: Programación sigue haciendo commits mientras pruebo; apuntar contra qué commit se prueba.
+- En el táctil por CDP, un toque que empieza a 1-3 px del borde del lienzo no llega al lienzo (es el borde): empezar
+  los trazos a 10 px dentro.
+- Para contar si Chip pintó, mirar si hay tinta en `w.chipCv`; para saber si lo intentó, envolver `cmPaintShow`.
 
 ## Ideas para más adelante
 
