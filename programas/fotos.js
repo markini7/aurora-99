@@ -2,11 +2,13 @@
 /* ---------- álbum de fotos ---------- */
 function photos(b,w){
  let al=0,pg=0;
+ // ALBUM_CASA (datos/cifrada.js) se suma aquí, al abrir, para no depender del orden de carga
+ const albs=ALBUMES.concat(typeof ALBUM_CASA!=='undefined'&&!ALBUMES.includes(ALBUM_CASA)?[ALBUM_CASA]:[]);
  b.innerHTML=`<div class="alb"><div class="alist sk"></div><div class="apage"><div class="afoto"></div><div class="apie"></div></div></div><div class="anav"><button class="btn sm pv" aria-label="Foto anterior">◄</button><div class="anum"></div><button class="btn sm nx" aria-label="Foto siguiente">►</button></div>`;
  const list=$('.alist',b),foto=$('.afoto',b),pie=$('.apie',b),num=$('.anum',b),pv=$('.pv',b),nx=$('.nx',b);hmRefresh();
- list.innerHTML=ALBUMES.map((a,i)=>`<button class="aitem" data-i="${i}">${svg('photo',16)}<span>${a.t}</span></button>`).join('');
+ list.innerHTML=albs.map((a,i)=>`<button class="aitem" data-i="${i}">${svg('photo',16)}<span>${a.t}</span></button>`).join('');
  function show(){
-  const a=ALBUMES[al],f=a.fotos[pg],im=f&&IMGS[f.img];
+  const a=albs[al],f=a.fotos[pg],im=f&&IMGS[f.img];
   list.querySelectorAll('.aitem').forEach((x,i)=>x.classList.toggle('on',i===al));
   foto.classList.remove('real');foto.innerHTML=im?`<img src="${im.src}" alt="${f.t}" draggable="false">`:'';
   pie.textContent=f?f.t:'Este álbum está vacío.';
@@ -18,7 +20,7 @@ function photos(b,w){
  foto.addEventListener('click',()=>{if(!foto.querySelector('img'))return;foto.classList.toggle('real');foto.scrollLeft=(foto.scrollWidth-foto.clientWidth)/2;foto.scrollTop=(foto.scrollHeight-foto.clientHeight)/2});
  list.addEventListener('click',e=>{const x=e.target.closest('.aitem');if(!x)return;al=+x.dataset.i;pg=0;show()});
  pv.onclick=()=>{if(pg>0){pg--;show()}};
- nx.onclick=()=>{if(pg<ALBUMES[al].fotos.length-1){pg++;show()}};
+ nx.onclick=()=>{if(pg<albs[al].fotos.length-1){pg++;show()}};
  show();
 }
 

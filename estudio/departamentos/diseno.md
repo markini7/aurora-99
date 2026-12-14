@@ -123,23 +123,42 @@ Principio: el jugador es adulto. Ninguna ventana explica qué hacer con lo que y
   Mis documentos. Cualquier otro archivo: «Este archivo no es una clave válida.» (cuenta como fallo).
 - Con la clave puesta, la casilla muestra el icono y el nombre; queda puesta aunque se cierre la ventana.
 
-### Ficha C · Pregunta secreta
+### Ficha C · Pregunta secreta (versión 2, tras el veto de Marcos)
 
-- **Mecanismo:** campo de texto libre. Se compara sin mayúsculas, sin tildes, sin espacios ni signos. Intentos
-  ilimitados; cada fallo: «Respuesta incorrecta.» + sacudida de la ventana (cuenta como fallo de MEMORIA). Las dos
-  cosas se comprueban a la vez al pulsar **Abrir**; si falta la clave: «Falta el archivo de clave.»
-- **Pregunta (visible desde el minuto 1):** «¿Quién vigila mi ordenador?» (texto final de narrativa).
-- **Respuesta: un nombre propio de una palabra: el gato de Sato** (nombre de narrativa; propongo `Kernel`).
-- **Cómo se razona (tres piezas):**
-  1. **Álbum de fotos**, álbum nuevo «Casa» (4 fotos, pie = solo nombre y año): el gato A dormido **encima de un
-     monitor CRT** («Kernel, 1996»); el gato B en un sofá («Mochi, 1998»); el jardín; la mesa de trabajo vacía.
-     Sin más datos hay dos gatos: adivinar sería tirar una moneda.
-  2. **Chip tras el 2.º fragmento** (cree que eres Sato): recuerda que «antes de mí» alguien se tumbaba encima
-     de él, en el monitor, porque estaba calentito, «y te miraba trabajar». No dice el nombre (no se acuerda).
-  3. `escaneo2.bmp` (recuperado, dañado) confirma el gato sobre el monitor para quien no haya mirado el Álbum.
-  «Claro, era eso»: el que vigila es el que duerme sobre el monitor, no el del sofá.
-- **Narrativa:** la pregunta, la frase de Chip, los pies de foto y el nombre. El nombre del gato no debe salir
-  escrito en ningún .txt ni correo (si no, se responde sin pensar). **Arte:** 4 fotos del álbum «Casa».
+**Respuestas a Dirección creativa (v1):**
+1. Nada: «te miraba» = «vigila». Chip daba la respuesta traducida.
+2. Nada: el recuerdo salía solo al coger el fragmento.
+3. Sí, y eso es peor: la foto del gato sobre el monitor ya respondía sola; el segundo gato era relleno.
+4. Ninguna: las tres decían lo mismo.
+5. Manda el diario: Kernel deja el monitor en abril de 1998, cuando Chip habla (21/04). El 22/04/1998 de
+   `escaneo2.bmp` es la fecha de **borrado**, no de la foto. «Cuando llegué yo, se bajó» se quita.
+
+**Ficha nueva.** Chip no sabe la respuesta; **es el instrumento**: el jugador lo usa para averiguarla.
+- **Pregunta (igual):** «¿Quién vigila mi ordenador?» Respuesta: `Kernel`. Ventana sin cambios.
+- **Dos gatos negros, iguales a simple vista.** Álbum «Casa»: «Kernel, 1996» (en el alféizar) y «Mochi, 1998»
+  (en el sofá). Ninguno sobre el monitor. Mirando fotos no se puede decidir.
+- **El que vigilaba:** `escaneo2.bmp` (recuperado, dañado): un gato negro tumbado encima del monitor CRT; la cabeza
+  y la mitad de abajo, en ruido. Es uno de los dos, pero no se sabe cuál. Esfuerzo 1: recuperarlo y entender que
+  la pregunta habla de él.
+- **Chip distingue a los gatos (participa):** tras el 2.º fragmento recuerda «algo negro que me miraba desde la
+  puerta toda la noche y me bufaba» (sin nombre, sin monitor). Desde ese momento **reacciona a las imágenes**:
+  - Kernel (foto del álbum o `escaneo2.bmp`): se encoge, tiembla, se aparta de la ventana. Sin hablar.
+  - Mochi: se acerca, rueda contento.
+  - Lo hace solo si pasa cerca de la ventana; y si el jugador **arrastra a Chip y lo suelta sobre la ventana**
+    (Chip ya se arrastra), mira dentro y reacciona al momento. Antes del 2.º fragmento, curiosidad normal.
+- **Razonamiento (esfuerzo 2):** «Chip tiembla igual con el escaneo que con Kernel; con Mochi, no.» → Kernel.
+  Al acertar, Chip: «Ah. Ese.» y se aparta del icono (inquieta; adelanta la segunda mitad).
+- Quien adivine entre dos nombres puede acertar al 50 %; se acepta: el camino razonado existe y Chip ya ha
+  enseñado algo de su lado oscuro.
+
+**Cambios de datos:**
+- `datos/memoria.js` (`sato`): quitar monitor, calentito, «se bajó» y «te miraba trabajar»; poner «algo negro, la
+  puerta, me bufaba, no sé qué le hice» (narrativa).
+- `datos/cifrada.js`: `ok` → «Ah. Ese.»; comentarios de ALBUM_CASA: dos gatos **negros**, Kernel en el alféizar.
+- `datos/imagenes.js`/`ALBUM_CASA` y `datos/recuperar.js`: campo `chip:'miedo'` (casaKernel, escaneo2) y
+  `chip:'gusto'` (casaMochi).
+- Imágenes (arte): gatos negros casi iguales; `escaneo2` sin cabeza.
+- Programación A/B: reacción de Chip a la imagen de la ventana (al pasar cerca o al soltarlo encima).
 
 ### Ficha D · Carpeta cifrada y diario (programas/cifrada.js)
 
@@ -170,6 +189,8 @@ Principio: el jugador es adulto. Ninguna ventana explica qué hacer con lo que y
 - El comportamiento habitual de Chip es la mejor pista: romper su rutina avisa sin palabras.
 - Toda pista que cambia el estado de un programa necesita una señal inmediata (< 150 ms) y otra que dure mientras
   dure el cambio; si no, el jugador cree que no ha pasado nada (lección del Simón).
+- Veto de Marcos: si Chip dice la respuesta (aunque sea con sinónimos), el jugador no hace nada. Chip debe ser
+  instrumento: el jugador lo usa y lee sus reacciones.
 - Una pregunta secreta con una sola fuente de pistas se adivina; con dos candidatos visibles y un dato de Chip que
   decide entre ellos, se razona.
 - Las pistas suben por peldaños de tiempo y se cancelan al acertar: el jugador rápido no ve ninguna.
