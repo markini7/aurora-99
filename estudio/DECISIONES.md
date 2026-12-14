@@ -20,3 +20,9 @@ Formato: `- [fecha] Decisión. Quién: ... Por qué: ...`
   de Relleno no aparece. La mirada de Chip al reloj es sutil, como un instinto. Quién: Producción, a propuesta de
   narrativa. Por qué: el nombre da curiosidad y enlaza con la memoria sin delatar el truco; una mirada marcada
   contradiría que Chip aún no habla de su memoria.
+- [2026-12-14] Pregunta secreta de la carpeta (ficha C v2): respuesta Kernel, el gato negro de Sato. Las fotos no
+  bastan (dos gatos negros casi iguales, ninguno sobre el monitor; el escaneo recuperado sale sin cabeza). Chip solo
+  reacciona si el jugador lo suelta sobre una imagen (miedo con Kernel y con el escaneo; gusto con Mochi). Cada
+  respuesta mala bloquea la carpeta 2 minutos. Quién: Producción, tras dos rondas del socrático. Por qué: Marcos no
+  quiere que Chip regale la respuesta, pero sí que participe; el bloqueo hace que probar nombres cueste más que pensar.
+- [2026-12-14] Nuevo puesto: Dirección creativa socrática (`socratico`). Quién: Marcos.
