@@ -27,7 +27,7 @@ function mines(b,w){
  function plant(s){const safe=[s,...nb(s)];let k=0;while(k<M){const i=Math.random()*R*C|0;if(mine[i]||safe.includes(i))continue;mine[i]=true;k++}}
  function reveal(i){
   if(st[i]!==0)return;
-  if(mine[i]){over=true;boom=i;clearInterval(tm);setFace('dead');if(typeof chipEvent==='function')chipEvent('boom');return}
+  if(mine[i]){over=true;boom=i;clearInterval(tm);setFace('dead');if(typeof chipEvent==='function')chipEvent('boom');if(typeof memFallo==='function')memFallo('minas');return}
   const s=[i];while(s.length){const j=s.pop();if(st[j]!==0)continue;st[j]=1;if(!cnt(j))nb(j).forEach(k=>{if(st[k]===0&&!mine[k])s.push(k)})}
   if(st.filter(x=>x===1).length===R*C-M){over=won=true;clearInterval(tm);setFace('win');mine.forEach((m,k)=>{if(m&&st[k]!==2){st[k]=2;flags++}});if(esp&&!HS.done)w.winHide=true}
  }

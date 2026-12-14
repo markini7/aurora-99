@@ -1,0 +1,67 @@
+// Aurora 98 · chip/memoria.js · la memoria de Chip: fragmentos, fallos y logros
+// Otros archivos avisan con memFallo('que'), memLogro('que') y fragment(src) (pruebas/fragmentos.js).
+// Con lo primero que pase (2 fallos, 1 logro o 1 fragmento) Chip saca el tema de su memoria.
+// Los fragmentos cuentan por orden de llegada: 1.º memoria del ordenador (aparece Recuperar archivos),
+// 2.º memoria de Sato, 3.º (el diario) memoria total. Los textos están en MEMORIA_TXT (datos/memoria.js).
+const MEMORIA={
+ frag:[],        // de dónde salió cada fragmento, en orden ('Buscaminas', 'Calendario', 'Diario'...)
+ fallos:0,       // fallos sumados (minas que explotan, Simón fallado, contraseña mal...)
+ logros:0,       // logros sumados
+ tema:false,     // si Chip ya ha sacado el tema de su memoria
+ recuperar:false,// si ya se ve el programa Recuperar archivos
+ cola:[],        // lo que Chip tiene pendiente de decir: {lineas, luego}
+ hablando:false
+};
+const MEM_FALLOS=2; // fallos que hacen falta para que saque el tema
+
+// antes de instalar a Chip no cuenta nada (en el arranque «todavía no habla de su memoria»)
+function memFallo(que){if(!chipInstalled)return;MEMORIA.fallos++;memTema('fallo')}
+function memLogro(que){if(!chipInstalled)return;MEMORIA.logros++;memTema('logro')}
+// lo llama fragment(src); devuelve cuántos fragmentos lleva (0 si ese ya estaba)
+function memFragmento(src){
+ if(MEMORIA.frag.includes(src))return 0;
+ MEMORIA.frag.push(src);const n=MEMORIA.frag.length,T=MEMORIA_TXT;
+ // el aviso de fragmento siempre; si es lo primero que pasa, ya hace de «sacar el tema»
+ const lineas=[FRASES.fragmento];if(!MEMORIA.tema){MEMORIA.tema=true;lineas.push(...T.temaFragmento)}
+ if(n===1)memDecir([...lineas,...T.ordenador],mostrarRecuperar);
+ else if(n===2)memDecir([...lineas,...T.sato]);
+ else if(n===3)memDecir([...lineas,...T.total],()=>{if(typeof memoriaTotal==='function')memoriaTotal()});
+ return n;
+}
+// fallo o logro: la primera vez que se llega al umbral, Chip saca el tema
+function memTema(por){
+ if(MEMORIA.tema)return;
+ if(por==='fallo'&&MEMORIA.fallos<MEM_FALLOS)return;
+ MEMORIA.tema=true;memDecir(por==='fallo'?MEMORIA_TXT.temaFallos:MEMORIA_TXT.temaLogro);
+}
+
+/* ---------- Chip dice las cosas en orden, cuando está libre ---------- */
+// luego: lo que pasa al terminar de hablar (si Chip no está, pasa enseguida igualmente)
+function memDecir(lineas,luego){MEMORIA.cola.push({lineas,luego});memSiguiente()}
+const memLibre=()=>chipOn&&!CM.scr&&(!cAct||cAct.soft||cAct.name==='lookAt'||cAct.name==='talk');
+function memSiguiente(){
+ if(MEMORIA.hablando||!MEMORIA.cola.length)return;
+ if(!chipOn){const it=MEMORIA.cola[0];if(it.luego){it.luego();it.luego=null}return} // lo dirá cuando aparezca
+ if(!memLibre()){setTimeout(memSiguiente,1200);return}
+ const it=MEMORIA.cola.shift();MEMORIA.hablando=true;let i=0;
+ const una=()=>{
+  if(i>=it.lineas.length||!chipOn){MEMORIA.hablando=false;if(it.luego)it.luego();setTimeout(memSiguiente,600);return}
+  const t=it.lineas[i++];chipSay(t);setTimeout(una,Math.max(3000,t.length*35+2200)+250);
+ };
+ una();
+}
+// si Chip aparece más tarde, dice lo que tenía pendiente
+setInterval(()=>{if(chipOn&&!MEMORIA.hablando&&MEMORIA.cola.length)memSiguiente()},2000);
+
+/* ---------- Recuperar archivos aparece en el escritorio y en el menú Inicio ---------- */
+// RECUPERAR_ACCESO (datos) = {a:'programa', t:'nombre', i:'icono'}; lo pone Producción
+function mostrarRecuperar(){
+ if(MEMORIA.recuperar)return;MEMORIA.recuperar=true;
+ const R=RECUPERAR_ACCESO,ic=ICON[R.i]?R.i:'scan';
+ // escritorio: un botón más (bindIcons escucha en el escritorio entero, no hay que engancharlo)
+ desk.insertAdjacentHTML('beforeend',`<button class="ic memnuevo" data-k="${R.a}">${svg(ic)}<span>${R.t}</span></button>`);
+ // menú Inicio: al final de Herramientas del sistema (el submenú donde están Comprobar disco y Desfragmentador)
+ const ul=[...smenu.querySelectorAll('li.sub')].find(li=>li.querySelector(':scope>span').textContent===R.menu);
+ const sub=ul&&ul.querySelector(':scope>.menu');
+ if(sub)sub.insertAdjacentHTML('beforeend',`<li data-a="${ACT.push({t:R.t,i:ic,a:R.a})-1}">${svg(ic,16)}<span>${R.t}</span></li>`);
+}

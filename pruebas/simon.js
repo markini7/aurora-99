@@ -34,7 +34,7 @@ function simonStart(cal,nd,end){
   if(typeof chipOn!=='undefined'&&chipOn&&!CM.scr&&(!cAct||cAct.soft)){cLook=cal;chipPlay('lookAt')}
  }
  function fail(){
-  busy=true;snd('err');cal.classList.add('sfail');
+  busy=true;snd('err');cal.classList.add('sfail');if(typeof memFallo==='function')memFallo('simon');
   later(()=>{cal.classList.remove('sfail');seq=[];round()},1100);
  }
  function win(){
