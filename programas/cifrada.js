@@ -5,7 +5,8 @@
    La clave se arrastra desde una ventana de carpeta o se elige con Examinar...
    La respuesta se compara por su huella, como la contraseña del inicio: sin mayúsculas, tildes, espacios ni signos.
    Al abrirse, la carpeta se queda abierta para siempre y dentro están el Diario y el desinstalador. */
-const CIF={clave:null,abierta:false,pag:0,fragmento:false,fallo:0,falloChip:false};
+const CIF={clave:null,abierta:false,pag:0,fragmento:false,fallo:0,falloChip:false,hasta:0}; // hasta: fin del bloqueo tras una respuesta mala (ms)
+const CIF_BLOQUEO=120000; // cada respuesta mala bloquea el programa 2 minutos, como un cifrado de 1999
 const docsCif=()=>FS['C:'].c['Mis documentos'].c;
 const normaCif=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const iconoCif=(n,otro)=>ICON[n]?n:otro; // iconos que arte aún no ha dibujado
@@ -20,6 +21,7 @@ function cifrada(b,w){
    <div class="cfrow"><div class="cfdrop sk"></div><button class="btn cfex">Examinar...</button></div></fieldset>
   <fieldset class="cfgr"><legend>Pregunta secreta</legend>
    <div class="cfq"></div><input class="cfin sk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta"></fieldset>
+  <div class="cfbloq"></div>
   <div class="mbtns"><button class="btn cfok">Abrir</button><button class="btn cfcn">Cancelar</button></div>`;
  $('.cfav',b).textContent=CIFRADA.aviso;$('.cfq',b).textContent=PREGUNTA.t;
  const drop=$('.cfdrop',b),inp=$('.cfin',b);
@@ -36,11 +38,12 @@ function cifrada(b,w){
   CIF.clave=n;pinta();snd('tick');
  };
  const abrir=async()=>{
+  if(Date.now()<CIF.hasta)return;
   if(!CIF.clave)return msg(CIFRADA.programa,CIFRADA.faltaClave,'error');
   const r=normaCif(inp.value);
   let ok=false;try{ok=r!==''&&PREGUNTA.huellas.includes(await hashStr(r))}catch(_){}
   if(ok)return descifra(b,w);
-  inp.value='';falloCif();
+  inp.value='';falloCif();CIF.hasta=Date.now()+CIF_BLOQUEO;bloqueo();
   w.el.classList.remove('cfsacude');void w.el.offsetWidth;w.el.classList.add('cfsacude');
   msg(CIFRADA.programa,CIFRADA.respuestaMala,'error');
   // Chip: una frase por fallo, por orden, y luego nada; si escribes «chip», la suya (una vez)
@@ -51,7 +54,17 @@ function cifrada(b,w){
  $('.cfcn',b).onclick=()=>close(w);
  $('.cfok',b).onclick=abrir;
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();abrir()}});
- pinta();
+ // bloqueo: casilla y botón desactivados con cuenta atrás; sigue aunque se cierre la ventana (CIF.hasta)
+ const bq=$('.cfbloq',b),ok=$('.cfok',b);
+ function bloqueo(){
+  const q=CIF.hasta-Date.now(),si=q>0&&b.contains(inp);
+  inp.disabled=ok.disabled=si;bq.classList.toggle('on',si);
+  if(!si){clearInterval(w.bloqIv);w.bloqIv=0;bq.textContent='';return}
+  const s=Math.ceil(q/1000);bq.textContent=CIFRADA.bloqueo+' '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  if(!w.bloqIv)w.bloqIv=setInterval(bloqueo,250);
+ }
+ w.onclose=()=>clearInterval(w.bloqIv);
+ pinta();bloqueo();
 }
 
 // cerrojo, barra corta de descifrado y la carpeta queda abierta (también el candado del icono del escritorio)

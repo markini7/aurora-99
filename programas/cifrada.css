@@ -23,3 +23,7 @@
 @keyframes cfsac{0%,100%{translate:0}20%{translate:-7px}40%{translate:6px}60%{translate:-4px}80%{translate:3px}}
 .cfdentro{margin:0}
 .dibot .btn{min-width:44px}
+/* bloqueo tras una respuesta mala */
+.cfbloq{display:none;margin:6px 8px 0;color:#800000}
+.cfbloq.on{display:block}
+.cfin:disabled{background:#c0c0c0}

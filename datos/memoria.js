@@ -41,11 +41,10 @@ const MEMORIA_TXT={
   '¿Qué buscas? ¡Ah, claro!\nTu cartera.',
   '¿No te acuerdas de dónde\nla guardaste? Qué despistado.',
   'Seguro que está en la carpeta\ndel candado. Tú lo guardabas todo ahí.',
-  // recuerdo a medias para la pregunta secreta (PREGUNTA, datos/cifrada.js): sabe QUIÉN, no cómo se llamaba
+  // recuerdo a medias para la pregunta secreta (PREGUNTA, datos/cifrada.js): sin nombre: desde aquí Chip reacciona a las fotos de los gatos
   'Qué raro. Me acuerdo\nde una cosa de antes de mí.',
-  'Alguien dormía encima del monitor.\nCasi encima de mí.',
-  'Estaba calentito ahí.\nY te miraba trabajar toda la noche.',
-  'Cuando llegué yo, se bajó.\nNo volvió a subir.',
+  'Algo negro me miraba\ndesde la puerta. Toda la noche.',
+  'Y me bufaba. A mí.\n¿Qué le había hecho yo?',
   '¿Cómo se llamaba?\nLo tengo en la punta de la lengua.',
   'Bueno. Yo no tengo lengua.'
  ],
