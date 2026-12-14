@@ -24,7 +24,7 @@ function paint(b,w,a={}){
   const p=new Image();p.onload=()=>{if(!wins.includes(w)||w.img!==k)return;x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(p,0,0)};p.src=im.src;
  }
  // acertijo de la Papelera: una máscara de píxeles que nunca se pintan; al rayar encima aparece la fecha en blanco
- // mk = {w,h: tamaño, m: 1 = píxel de la máscara, x0,y0,x1,y1: caja que la contiene, pts: puntos por el centro de los trazos}
+ // mk = {w,h: tamaño, m: 1 = píxel de la máscara, x0,y0,x1,y1: caja que la contiene, pts: por cada trazo, sus puntos por el centro}
  let mk=null;
  const fillB=$('[data-t="fill"]',b);
  function marca(on){
@@ -45,20 +45,22 @@ function paint(b,w,a={}){
   trazar(F.trazos,6);trazar(F.relleno,3);
   const d=g.getImageData(0,0,Wc,Hc).data,m=new Uint8Array(Wc*Hc);let x0=Wc,y0=Hc,x1=-1,y1=-1;
   for(let i=0;i<m.length;i++)if(d[i*4+3]>128){m[i]=1;const px=i%Wc,py=i/Wc|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}
-  const pts=[]; // cada 3 px por el centro de los trazos (no del relleno): sirven para medir cuánto se ve
-  for(const t of F.trazos)for(let i=0;i<t.length;i++){const a=tr(t[i]),e=tr(t[Math.min(i+1,t.length-1)]),n=Math.max(1,Math.hypot(e[0]-a[0],e[1]-a[1])/3|0);
-   for(let k=0;k<n;k++)pts.push([a[0]+(e[0]-a[0])*k/n,a[1]+(e[1]-a[1])*k/n])}
+  // cada 3 px por el centro de cada trazo (no del relleno): sirven para saber si la fecha ya se lee
+  const pts=F.trazos.map(t=>{const q=[];for(let i=0;i<t.length;i++){const a=tr(t[i]),e=tr(t[Math.min(i+1,t.length-1)]),n=Math.max(1,Math.hypot(e[0]-a[0],e[1]-a[1])/3|0);
+   for(let k=0;k<n;k++)q.push([a[0]+(e[0]-a[0])*k/n,a[1]+(e[1]-a[1])*k/n])}return q});
   return{w:Wc,h:Hc,m,x0,y0,x1,y1,pts};
  }
  const enMk=(i,j)=>i>=0&&j>=0&&i<mk.w&&j<mk.h&&mk.m[j*mk.w+i]===1;
- // parte de la fecha que ya se lee: puntos de los trazos con tinta alrededor (a 6 px, fuera de la máscara)
+ // ¿se lee la fecha? Un punto está destapado si tiene tinta alrededor (a 6 px, fuera de la máscara).
+ // Se lee si en cada trazo están destapados al menos el 60 % de sus puntos y la mitad de cada tercio del trazo.
  function visto(){
-  const Wc=cv.width,Hc=cv.height,d=x.getImageData(0,0,Wc,Hc).data;let n=0;
+  const Wc=cv.width,Hc=cv.height,d=x.getImageData(0,0,Wc,Hc).data;
   const tinta=(i,j)=>{if(i<0||j<0||i>=Wc||j>=Hc)return false;const k=(j*Wc+i)*4;return d[k]<250||d[k+1]<250||d[k+2]<250};
-  for(const [px,py] of mk.pts){let fuera=0,con=0;
+  const destapado=([px,py])=>{let fuera=0,con=0;
    for(let a=0;a<8;a++){const i=Math.round(px+6*Math.cos(a*Math.PI/4)),j=Math.round(py+6*Math.sin(a*Math.PI/4));if(enMk(i,j))continue;fuera++;if(tinta(i,j))con++}
-   if(fuera&&con*2>=fuera)n++}
-  return n/mk.pts.length;
+   return fuera>0&&con*2>=fuera};
+  return mk.pts.every(q=>{const v=q.map(destapado),n=v.length,parte=(a,b)=>{const s=v.slice(a,b);return s.length?s.filter(Boolean).length/s.length:1};
+   return parte(0,n)>=.6&&[0,1,2].every(k=>parte(Math.floor(k*n/3),Math.floor((k+1)*n/3))>=.5)});
  }
  w.openFile=(f,k)=>{w.setTitle(f.split('\\').pop()+' - Dibujo');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);w.img=k;marca(false);if(k)load(k)};
 w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);marca(false)};
@@ -105,7 +107,7 @@ w.newFile=()=>{w.img=null;w.setTitle('Sin título - Dibujo');x.fillStyle='#fff';
   };
   const up=()=>{cv.removeEventListener('pointermove',mv);cv.removeEventListener('pointerup',up);cv.removeEventListener('pointercancel',up);
    // media fecha a la vista: Chip mira de reojo al reloj (una vez por archivo; si está ocupado, al siguiente trazo)
-   if(mk&&!w.relojVisto&&typeof chipEvent==='function'&&visto()>.5&&chipEvent('fecha',w))w.relojVisto=true};
+   if(mk&&!w.relojVisto&&typeof chipEvent==='function'&&visto()&&chipEvent('fecha',w))w.relojVisto=true};
   cv.addEventListener('pointermove',mv);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  });
  $('.tools',b).addEventListener('click',e=>{const t=e.target.closest('.tool');if(!t||t.style.display==='none')return;tool=t.dataset.t;b.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===t))});

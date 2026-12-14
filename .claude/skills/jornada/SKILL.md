@@ -71,8 +71,15 @@ apunte en su cuaderno.
    qué discutieron los departamentos y qué se decidió, qué queda, qué hay para Marcos.
 4. Commit en `main` con un mensaje que diga qué cambió para el jugador, y súbelo:
    `git push -u origin main`. Si la sesión obliga a trabajar en otra rama, súbelo a esa rama y también a `main`.
-5. Mensaje final a Marcos, corto: qué se ha hecho, qué decisiones le esperan (con la recomendación del equipo) y
-   qué haría el equipo en la próxima jornada.
+5. Mensaje final a Marcos en el chat, corto: qué se ha hecho y qué haría el equipo en la próxima jornada. Debajo,
+   **las decisiones pendientes numeradas**, cada una en una o dos frases con la recomendación del equipo, para que
+   Marcos conteste en el mismo chat (por ejemplo «1 sí, 2 no, 3 la A»). Marcos no mira archivos: el chat es su despacho.
+
+## Cuando Marcos contesta en el chat
+
+Si responde a las decisiones (dentro o fuera de una jornada), apunta cada respuesta en `estudio/DECISIONES.md`,
+quítala de `estudio/PARA-MARCOS.md`, ponla en el tablero si genera trabajo, sube los cambios y confírmaselo en una
+frase. Si su respuesta abre una duda, pregúntala ahí mismo, una sola.
 
 ## Límites
 

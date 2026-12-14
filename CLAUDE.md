@@ -52,6 +52,8 @@ estudio/
 - Siempre en español. Frases claras; si dice que va en el coche o escuchando, sin listas ni símbolos y una idea por frase.
 - Sin halagos. Si algo que pide choca con lo decidido, se le dice.
 - Las preguntas al jefe, pocas y con recomendación: «Proponemos X porque Y. ¿Sí o no?».
+- **El chat es el despacho de Marcos:** las decisiones pendientes se le mandan por el chat al cerrar cada jornada y
+  él responde ahí. `PARA-MARCOS.md` es solo el registro del equipo; él no lo mira.
 - El juego se vende sobre todo a gente de habla inglesa: nombres y referencias no tienen por qué ser españoles.
 
 ## Mapa de archivos
