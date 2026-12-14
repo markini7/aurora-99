@@ -22,13 +22,14 @@ Fallos de la revisión de QA (2026-12-14):
 
 ## En curso
 
-- Jornada 1: dibujo de la Papelera que esconde la fecha del Simón dice. Arte (trazos), programación (máscara, Papelera, Chip), narrativa (nombre del archivo); diseño y QA revisan.
-- Jornada 1: revisión completa como jugador nuevo (QA) y arreglo de lo que bloquee.
-- Jornada 1: estudio de mercado (marketing).
 
 ## En revisión
 
 ## Hecho
+
+- Jornada 1: dibujo de la Papelera con la fecha escondida; señal de inicio del Simón; revisión completa de QA; estudio de mercado.
 - Fallos QA arreglados (programación, 2026-12-14): submenús del menú Inicio que suben para caber; casillas del calendario más grandes en táctil (unos 36×36 px en el móvil); «chip» y «chip.exe» en Ejecutar; una sola ventana de instalación de Chip.
 - Dibujo de la Papelera: Chip duda encima de la fecha escondida, no en el centro del lienzo (programación, revisión de diseño).
 - Revisión completa del juego como jugador nuevo, en ordenador y móvil (QA, 2026-12-14): fallos arriba, en «Por hacer».
+
+- Por hacer: el toque en el borde de arriba del lienzo del Dibujo no pinta en el móvil (programación).

@@ -60,20 +60,21 @@ tras apagar; se ve entero con `?arranque` al final de la dirección)
 - Casillas del Buscaminas más grandes: 42 en pantallas táctiles (antes 24) y 26 en ordenador (`MS_CELDA`).
 - El Dibujo sabe abrir imágenes de `IMGS` y agranda su ventana para que quepan; su ventana Abrir lista los .bmp de Mis
   documentos y sus carpetas (ahora no hay ninguno).
+- **Acertijo del Dibujo (Aurora 99, jornada 1):** en la Papelera está `no olvidar.bmp`. Se abre en el Dibujo como un
+  lienzo en blanco, sin bote de relleno. Chip se vuelve pincel, duda encima de donde está la fecha y se aparta sin
+  pintar. Al rayar con lápiz o pincel hay zonas donde la tinta no entra y aparece a mano «21/4/98» (arriba a la
+  izquierda, algo torcida, con un círculo, una flecha y una espiral más débiles; trazos en `FECHA_TRAZOS`,
+  `datos/imagenes.js`). La goma y «Borrar imagen» pintan blanco. Cuando la fecha se lee entera, Chip mira de reojo al
+  reloj (si el Simón no está ganado). Esa fecha en el calendario de Fecha y hora arranca el **Simón dice**
+  (`pruebas/simon.js`): el 21 se enciende y parpadea con una nota que sube, el resto se apaga y la rejilla lleva un
+  marco azul mientras dura; hasta 6 rondas (`SIMON_RONDAS`); un fallo pone el mes en rojo y vuelve a empezar; al
+  ganar, fragmento. El calendario cambia de año y se abre el 13/11/1999.
+- Arreglos de la jornada 1: en el móvil los submenús del menú Inicio ya caben en pantalla y las casillas del
+  calendario son el doble de grandes; «chip» en Ejecutar abre chip.exe; abrir chip.exe dos veces mientras se instala
+  no saca dos ventanas.
 
 ## Decidido, sin hacer
 
-- **Acertijo del Dibujo:** un archivo en la **Papelera** (cualquier nombre) que se abre en el Dibujo como un lienzo en
-  blanco. Sin bote de pintura; al hacer rayajos hay zonas donde no se pinta y aparece un código (como el lápiz sobre
-  papel marcado). Casi nadie debería notarlo a la primera. Con ese archivo, Chip no debe pintar su garabato.
-  El código es una **fecha** (una cualquiera de 1998: ahora el 21/04/1998, `FECHA_SIMON` en `datos/config.js`). Al
-  elegir ese día en el calendario de **Fecha y hora** (el del reloj de la barra), el propio calendario se vuelve un
-  **Simón dice** con los días del mes (`pruebas/simon.js`): se ilumina un día en amarillo con un pitido, lo pulsas; luego
-  ese y uno más; y así hasta 6 (`SIMON_RONDAS`). Un fallo pone el mes en rojo y vuelve a empezar desde uno. Cambiar de mes
-  lo corta. Al ganar, fragmento; ganado una vez, la fecha ya no lo arranca. Se probó antes un memory en ventana aparte
-  y Marcos lo descartó: tiene que estar dentro del calendario. Hecho también: el calendario cambia de año (fila de año
-  bajo la del mes), se abre en el día en que se paró el ordenador (13/11/1999) y los días se pueden elegir.
-  **Falta el dibujo de la Papelera** que esconde la fecha.
 - **Programas de Sato:** consola de comandos, programa de cifrado y chat por canales tipo IRC (su contenido, por diseñar).
 - **Caricia nueva** (ratón): pasar por encima solo hace que te mire; la caricia es parar sobre su cara y mover el ratón de
   un lado a otro varias veces → cara de gusto, como un gato.
